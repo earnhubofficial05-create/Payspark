@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MACROPAYS</title>
+<style>
+/* ============================================================
+   MACROPAYS — RED AND WHITE PREMIUM FINTECH DESIGN
+   ============================================================ */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#D81E2C;
+  --red-dark:#A8121D;
+  --red-soft:#FDEDEF;
+  --ink:#12141A;
+  --muted:#767C8A;
+  --line:#ECEDF1;
+  --bg:#F4F5F8;
+  --white:#FFFFFF;
+  --green:#12A150;
+  --amber:#E5A100;
+  --r:18px;
+  --sh:0 8px 24px rgba(18,20,26,.06);
+  --sh-lg:0 18px 44px rgba(18,20,26,.10);
+}
+html,body{height:100%}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.5;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+}
+button,input,select,textarea{font:inherit;color:inherit;outline:none}
+button{cursor:pointer;border:none;background:none}
+a{color:var(--red);text-decoration:none}
+.hidden{display:none !important}
+
+/* ---------- APP SHELL ---------- */
+.app{
+  max-width:480px;margin:0 auto;background:var(--white);min-height:100vh;
+  position:relative;padding-bottom:96px;box-shadow:0 0 60px rgba(18,20,26,.08);
+}
+.app.wide{max-width:1180px;padding-bottom:0}
+.page{display:none;animation:fade .28s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- BRAND ---------- */
+.brand{font-size:17px;font-weight:900;letter-spacing:3.5px;color:var(--red)}
+.brand-lg{font-size:26px;font-weight:900;letter-spacing:5px;color:var(--red)}
+
+/* ---------- TOP BAR ---------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:18px 22px 12px;background:var(--white);position:sticky;top:0;z-index:30;
+  border-bottom:1px solid var(--line);
+}
+.icon-btn{
+  font-size:12px;font-weight:800;letter-spacing:.5px;color:var(--red);
+  background:var(--red-soft);padding:9px 14px;border-radius:11px;
+}
+.back{
+  width:38px;height:38px;border-radius:12px;background:var(--red-soft);color:var(--red);
+  font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;
+}
+
+/* ---------- AUTH ---------- */
+.auth{padding:34px 22px 40px;min-height:100vh;display:flex;flex-direction:column}
+.auth-head{text-align:center;margin-bottom:26px}
+.auth-head p{font-size:13px;color:var(--muted);margin-top:8px;font-weight:600;letter-spacing:.3px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:12px;font-weight:800;letter-spacing:.5px;color:var(--ink);margin-bottom:7px}
+.field .hint{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+.input-wrap{position:relative}
+.input{
+  width:100%;padding:14px 15px;border:1.5px solid var(--line);border-radius:13px;
+  background:#FBFBFC;font-size:14.5px;font-weight:600;transition:.2s;
+}
+.input:focus{border-color:var(--red);background:var(--white);box-shadow:0 0 0 4px rgba(216,30,44,.08)}
+.input::placeholder{color:#A9AEBA;font-weight:500}
+.input-wrap .input{padding-right:48px}
+.eye{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+  border-radius:10px;color:var(--muted);
+}
+.eye svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+.btn{
+  width:100%;padding:15px 18px;border-radius:14px;font-size:14.5px;font-weight:900;
+  letter-spacing:.6px;transition:.18s;display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-red{background:var(--red);color:var(--white);box-shadow:0 10px 24px rgba(216,30,44,.26)}
+.btn-red:active{transform:scale(.985);background:var(--red-dark)}
+.btn-grey{background:#EDEEF2;color:var(--ink)}
+.btn-grey:active{transform:scale(.985);background:#E2E4EA}
+.btn-outline{background:var(--white);color:var(--red);border:1.5px solid var(--red)}
+.btn-sm{padding:10px 14px;font-size:12px;border-radius:11px;width:auto}
+.auth-foot{text-align:center;margin-top:22px;font-size:13.5px;color:var(--muted);font-weight:600}
+.auth-foot a{color:var(--red);font-weight:900;letter-spacing:.5px}
+.link-row{display:flex;justify-content:flex-end;margin-top:-4px;margin-bottom:16px}
+.link-row a{font-size:12.5px;font-weight:800;color:var(--red)}
+
+/* ---------- DASHBOARD ---------- */
+.pad{padding:18px 22px 26px}
+.balance-card{
+  margin:16px 22px 0;border-radius:22px;padding:24px 22px;color:var(--white);
+  background:linear-gradient(140deg,#E02333 0%,#D81E2C 45%,#B3161F 100%);
+  box-shadow:0 16px 36px rgba(216,30,44,.30);position:relative;overflow:hidden;
+}
+.balance-card::after{
+  content:"";position:absolute;width:190px;height:190px;border-radius:50%;
+  background:rgba(255,255,255,.09);top:-80px;right:-60px;
+}
+.bal-label{font-size:11px;font-weight:800;letter-spacing:1.6px;opacity:.9}
+.bal-amount{font-size:32px;font-weight:900;letter-spacing:-.5px;margin-top:8px;position:relative;z-index:1}
+.action-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 22px 6px}
+.big{padding:19px 10px;border-radius:16px;font-size:15px}
+
+.section-title{
+  font-size:12px;font-weight:900;letter-spacing:1.3px;color:var(--ink);
+  margin:26px 0 12px;display:flex;align-items:center;justify-content:space-between;
+}
+.section-title span{font-size:11px;color:var(--red);font-weight:800;letter-spacing:.4px}
+
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.card + .card{margin-top:12px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--sh)}
+.stat .k{font-size:10.5px;font-weight:800;letter-spacing:.9px;color:var(--muted)}
+.stat .v{font-size:17px;font-weight:900;margin-top:6px;letter-spacing:-.3px}
+.stat .v.red{color:var(--red)}
+.stat.full{grid-column:1/-1}
+
+.tx-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tx-row:last-child{border-bottom:none}
+.tx-l{display:flex;align-items:center;gap:11px;min-width:0}
+.tx-ico{
+  width:38px;height:38px;border-radius:12px;background:var(--red-soft);color:var(--red);
+  display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;flex:none;
+}
+.tx-name{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-sub{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
+.tx-amt{font-size:13.5px;font-weight:900;white-space:nowrap}
+.badge{display:inline-block;font-size:9.5px;font-weight:900;letter-spacing:.6px;padding:3px 8px;border-radius:20px;margin-top:4px}
+.badge.s{background:#E7F7EE;color:var(--green)}
+.badge.p{background:#FDF3DB;color:var(--amber)}
+.badge.f{background:var(--red-soft);color:var(--red)}
+.empty{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;padding:18px 6px}
+
+/* ---------- REFERRAL ---------- */
+.copy-box{
+  display:flex;align-items:center;gap:8px;background:#FBFBFC;border:1.5px dashed var(--line);
+  border-radius:13px;padding:11px 12px;margin-top:7px;
+}
+.copy-box .val{flex:1;font-size:13px;font-weight:800;color:var(--ink);word-break:break-all;min-width:0}
+.copy-btn{background:var(--red);color:var(--white);font-size:11px;font-weight:900;letter-spacing:.6px;padding:8px 12px;border-radius:9px;flex:none}
+.copy-btn.done{background:var(--green)}
+.mini-label{font-size:10.5px;font-weight:900;letter-spacing:1.1px;color:var(--muted)}
+
+/* ---------- SUPPORT ---------- */
+.support-card{
+  background:linear-gradient(140deg,#FFFFFF 0%,#FFF6F7 100%);
+  border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center;box-shadow:var(--sh);
+}
+.tg-ico{
+  width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 12px;
+  box-shadow:0 12px 26px rgba(216,30,44,.28);
+}
+.tg-ico svg{width:28px;height:28px;fill:currentColor}
+.support-card h4{font-size:16px;font-weight:900;letter-spacing:.2px}
+.support-card p{font-size:12.5px;color:var(--muted);font-weight:600;margin:7px 0 16px;line-height:1.55}
+
+/* ---------- MINING ---------- */
+.mine-title{font-size:15px;font-weight:900;letter-spacing:.4px;text-align:center;margin:6px 0 16px;color:var(--red)}
+.mine-earned{font-size:24px;font-weight:900;letter-spacing:-.5px;margin-top:6px}
+.progress{height:9px;background:#F0F1F5;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress span{display:block;height:100%;width:0%;background:linear-gradient(90deg,#E02333,#B3161F);border-radius:20px;transition:width .35s ease}
+.mine-taps{font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--muted);margin-top:10px}
+
+.pentagon-wrap{display:flex;justify-content:center;padding:34px 0 12px}
+.pentagon{
+  width:230px;height:230px;border:none;background:transparent;padding:0;
+  clip-path:polygon(50% 0%,100% 38%,82% 100%,18% 100%,0% 38%);
+  background:linear-gradient(160deg,#E02333 0%,#D81E2C 55%,#A8121D 100%);
+  display:flex;align-items:center;justify-content:center;
+  filter:drop-shadow(0 18px 30px rgba(216,30,44,.32));
+  transition:transform .12s ease;
+}
+.pentagon:active{transform:scale(.955)}
+.pentagon-in{
+  width:200px;height:200px;
+  clip-path:polygon(50% 0%,100% 38%,82% 100%,18% 100%,0% 38%);
+  background:var(--white);display:flex;align-items:center;justify-content:center;
+  font-size:32px;font-weight:900;letter-spacing:6px;color:var(--red);
+}
+.pentagon.disabled{opacity:.55;pointer-events:none}
+.claim-wrap{display:flex;justify-content:center;padding:10px 0 6px}
+.claim-btn{
+  width:180px;height:180px;border-radius:50%;background:var(--white);
+  color:var(--red);font-size:19px;font-weight:900;letter-spacing:.5px;line-height:1.25;
+  border:6px solid var(--red-soft);box-shadow:0 18px 40px rgba(216,30,44,.22);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  animation:pulse 1.9s infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 18px 40px rgba(216,30,44,.20)}50%{box-shadow:0 18px 56px rgba(216,30,44,.42)}}
+
+/* ---------- CELEBRATION POPUP ---------- */
+.celebrate{
+  position:fixed;inset:0;z-index:600;display:flex;align-items:flex-start;justify-content:center;
+  padding:11vh 18px 0;background:rgba(10,10,14,.42);backdrop-filter:blur(3px);
+}
+.celebrate-card{
+  width:100%;max-width:400px;background:var(--white);border-radius:24px;padding:28px 22px;
+  text-align:center;box-shadow:var(--sh-lg);animation:pop .45s cubic-bezier(.2,1.1,.4,1);
+}
+@keyframes pop{from{opacity:0;transform:scale(.86) translateY(-16px)}to{opacity:1;transform:none}}
+.celebrate-card h3{font-size:24px;font-weight:900;color:var(--red);letter-spacing:1px}
+.celebrate-card p{font-size:14px;font-weight:700;margin-top:10px;color:var(--ink);line-height:1.55}
+.celebrate-card .sub{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:8px}
+.celebrate-card .btn{margin-top:20px}
+
+/* ---------- MODAL ---------- */
+.modal{position:fixed;inset:0;z-index:700;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,10,14,.5);backdrop-filter:blur(3px)}
+.modal-card{
+  width:100%;max-width:390px;border-radius:22px;padding:28px 22px;text-align:center;
+  background:var(--red);color:var(--white);box-shadow:var(--sh-lg);animation:pop .35s cubic-bezier(.2,1.1,.4,1);
+}
+.modal-card h3{font-size:15px;font-weight:800;line-height:1.6;letter-spacing:.2px}
+.modal-card .ok{margin-top:20px;background:var(--white);color:var(--red);width:100%;padding:14px;border-radius:13px;font-weight:900;font-size:14px;letter-spacing:.8px}
+.modal-card.neutral{background:var(--white);color:var(--ink)}
+
+/* ---------- WITHDRAW ---------- */
+.dropdown{
+  position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--white);
+  border:1.5px solid var(--line);border-radius:13px;box-shadow:var(--sh-lg);
+  max-height:220px;overflow-y:auto;z-index:40;
+}
+.dropdown div{padding:12px 15px;font-size:13.5px;font-weight:700;border-bottom:1px solid var(--line)}
+.dropdown div:last-child{border-bottom:none}
+.dropdown div:active{background:var(--red-soft);color:var(--red)}
+
+/* ---------- CODE ENTRY ---------- */
+.code-display{display:flex;justify-content:center;gap:9px;margin:22px 0 8px}
+.code-cell{
+  width:44px;height:54px;border-radius:13px;border:1.8px solid var(--line);background:#FBFBFC;
+  display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--ink);
+}
+.code-cell.filled{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.keypad{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-top:18px}
+.key{
+  padding:17px 6px;border-radius:15px;background:#F4F5F8;font-size:19px;font-weight:900;
+  color:var(--ink);transition:.12s;
+}
+.key:active{transform:scale(.96);background:var(--red-soft);color:var(--red)}
+.key.act{background:var(--red);color:var(--white);font-size:12.5px;letter-spacing:.7px}
+.key.act:active{background:var(--red-dark)}
+.key.del{background:#EDEEF2;font-size:12.5px;letter-spacing:.7px}
+
+/* ---------- ALERT ---------- */
+.alert{
+  background:var(--red);color:var(--white);border-radius:16px;padding:18px;text-align:center;
+  margin-top:16px;box-shadow:0 14px 30px rgba(216,30,44,.28);animation:pop .3s ease;
+}
+.alert h4{font-size:17px;font-weight:900;letter-spacing:1px}
+.alert .buy{margin-top:14px;background:var(--white);color:var(--red);padding:12px;border-radius:11px;width:100%;font-weight:900;font-size:13px;letter-spacing:.8px}
+.warn-red{background:var(--red-soft);color:var(--red);border:1.5px solid #F7C9CE;border-radius:13px;padding:13px 14px;font-size:12px;font-weight:900;letter-spacing:.4px;line-height:1.5;margin-top:12px}
+
+/* ---------- UPLOAD ---------- */
+.upload-box{
+  border:2px dashed #F0C4C9;border-radius:16px;padding:22px 16px;text-align:center;background:#FFFAFB;margin-top:12px;
+}
+.upload-box .u-ico{font-size:26px;color:var(--red)}
+.upload-box p{font-size:12px;color:var(--muted);font-weight:600;margin-top:8px}
+.preview{margin-top:14px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.preview img{width:100%;display:block}
+
+/* ---------- BOTTOM NAV ---------- */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:var(--white);
+  border-top:1px solid var(--line);display:flex;justify-content:space-around;
+  padding:9px 4px 11px;z-index:80;
+}
+.nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;padding:3px;
+  font-size:9.5px;font-weight:900;letter-spacing:.7px;color:var(--muted);transition:.15s;
+}
+.nav-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active{color:var(--red)}
+
+/* ---------- ADMIN ---------- */
+.admin-shell{display:flex;min-height:100vh}
+.admin-side{
+  width:250px;flex:none;background:var(--white);border-right:1px solid var(--line);
+  padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+.admin-side .brand{margin-bottom:18px;display:block;padding-left:8px}
+.admin-tab{
+  display:block;width:100%;text-align:left;padding:11px 13px;border-radius:11px;
+  font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:3px;letter-spacing:.2px;
+}
+.admin-tab.active{background:var(--red-soft);color:var(--red)}
+.admin-tab:hover{background:#F8F9FB}
+.admin-main{flex:1;padding:24px 26px 60px;min-width:0}
+.admin-main h2{font-size:19px;font-weight:900;letter-spacing:-.2px;margin-bottom:4px}
+.admin-main .sub{font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:20px}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--white);border-radius:14px;overflow:hidden;box-shadow:var(--sh)}
+.tbl th{
+  text-align:left;padding:12px 13px;background:#FAFAFC;font-size:10.5px;font-weight:900;
+  letter-spacing:.9px;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap;
+}
+.tbl td{padding:12px 13px;border-bottom:1px solid var(--line);font-weight:600;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl .b{font-weight:900}
+.pill{display:inline-block;font-size:9.5px;font-weight:900;letter-spacing:.6px;padding:3px 9px;border-radius:20px}
+.pill.s{background:#E7F7EE;color:var(--green)}
+.pill.p{background:#FDF3DB;color:var(--amber)}
+.pill.f{background:var(--red-soft);color:var(--red)}
+.admin-actions{display:flex;gap:6px;flex-wrap:wrap}
+.mini{padding:6px 10px;border-radius:8px;font-size:10.5px;font-weight:900;letter-spacing:.4px}
+.mini.g{background:#E7F7EE;color:var(--green)}
+.mini.r{background:var(--red-soft);color:var(--red)}
+.mini.n{background:#EDEEF2;color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.gcard{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--sh)}
+.gcard img{width:100%;height:150px;object-fit:cover;display:block;background:#F4F5F8}
+.gcard .gbody{padding:12px}
+.gcard .gbody .n{font-size:12.5px;font-weight:900}
+.gcard .gbody .m{font-size:11px;color:var(--muted);font-weight:600;margin-top:3px}
+.admin-form{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--sh);max-width:640px}
+.admin-form .row{margin-bottom:14px}
+.note{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:6px;line-height:1.5}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px}
+
+/* ---------- CONFETTI ---------- */
+#confettiLayer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:900}
+#confettiLayer i{position:absolute;top:-24px;display:block;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(760deg);opacity:.85}}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:860px){
+  .admin-shell{flex-direction:column}
+  .admin-side{width:100%;height:auto;position:static;display:flex;flex-wrap:wrap;gap:6px;border-right:none;border-bottom:1px solid var(--line)}
+  .admin-side .brand{width:100%;margin-bottom:10px}
+  .admin-tab{width:auto;font-size:11.5px;padding:9px 12px}
+  .admin-main{padding:18px 16px 60px}
+}
+@media (max-width:400px){
+  .bal-amount{font-size:28px}
+  .pentagon{width:200px;height:200px}
+  .pentagon-in{width:172px;height:172px;font-size:27px}
+  .code-cell{width:39px;height:49px;font-size:19px}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ============================================================
+       PAGE: REGISTER  (FIRST PAGE DISPLAYED)
+       ============================================================ -->
+  <section id="page-register" class="page active">
+    <div class="auth">
+      <div class="auth-head">
+        <div class="brand-lg">MACROPAYS</div>
+        <p>CREATE ACCOUNT</p>
+      </div>
+
+      <div class="field">
+        <label>FULL NAME</label>
+        <input id="regName" class="input" type="text" placeholder="Enter your full name" autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label>EMAIL ADDRESS</label>
+        <input id="regEmail" class="input" type="email" placeholder="Enter your email address" autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label>PHONE NUMBER (OPTIONAL)</label>
+        <input id="regPhone" class="input" type="tel" placeholder="Enter your phone number" autocomplete="tel">
+      </div>
+
+      <div class="field">
+        <label>PASSWORD</label>
+        <div class="input-wrap">
+          <input id="regPass" class="input" type="password" placeholder="Minimum eight characters" autocomplete="new-password">
+          <button class="eye" type="button" onclick="toggleEye('regPass', this)" aria-label="Show password">
+            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="hint">Minimum eight characters. Choose any password you like.</div>
+      </div>
+
+      <div class="field">
+        <label>CONFIRM PASSWORD</label>
+        <div class="input-wrap">
+          <input id="regPass2" class="input" type="password" placeholder="Re-enter your password" autocomplete="new-password">
+          <button class="eye" type="button" onclick="toggleEye('regPass2', this)" aria-label="Show password">
+            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>REFERRAL CODE (OPTIONAL)</label>
+        <input id="regRef" class="input" type="text" placeholder="Enter referral code" autocomplete="off">
+        <div class="hint">Enter a referral code if someone invited you to MACROPAYS. This field is optional.</div>
+      </div>
+
+      <button class="btn btn-red" style="margin-top:8px" onclick="submitRegister()">CREATE ACCOUNT</button>
+
+      <div class="auth-foot">
+        Already have an account?<br><br>
+        <a href="javascript:void(0)" onclick="go('login')">LOG IN</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE: EMAIL VERIFICATION
+       ============================================================ -->
+  <section id="page-verify" class="page">
+    <div class="auth">
+      <div class="auth-head">
+        <div class="brand-lg">MACROPAYS</div>
+        <p>VERIFY YOUR EMAIL</p>
+      </div>
+
+      <div class="card" style="background:#FFFAFB;border-color:#F7C9CE">
+        <div class="mini-label" style="color:var(--red)">FROM: MACROPAYS</div>
+        <p style="font-size:13px;font-weight:700;margin-top:10px;line-height:1.6">
+          Welcome to MACROPAYS. Use the verification code below to activate your account.
+        </p>
+        <div style="text-align:center;font-size:26px;font-weight:900;letter-spacing:9px;color:var(--red);margin-top:14px" id="verifyCodeShow">------</div>
+      </div>
+
+      <div class="field" style="margin-top:20px">
+        <label>ENTER VERIFICATION CODE</label>
+        <input id="verifyCode" class="input" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="text-align:center;letter-spacing:8px;font-size:20px;font-weight:900">
+      </div>
+
+      <button class="btn btn-red" onclick="confirmVerify()">VERIFY EMAIL</button>
+      <div class="auth-foot"><a href="javascript:void(0)" onclick="go('register')">BACK TO REGISTRATION</a></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE: LOGIN
+       ============================================================ -->
+  <section id="page-login" class="page">
+    <div class="auth">
+      <div class="auth-head">
+        <div class="brand-lg">MACROPAYS</div>
+        <p>SIGN IN TO YOUR ACCOUNT</p>
+      </div>
+
+      <div class="field">
+        <label>EMAIL OR USERNAME</label>
+        <input id="logEmail" class="input" type="text" placeholder="Enter your email or username" autocomplete="username">
+      </div>
+
+      <div class="field">
+        <label>PASSWORD</label>
+        <div class="input-wrap">
+          <input id="logPass" class="input" type="password" placeholder="Enter your password" autocomplete="current-password">
+          <button class="eye" type="button" onclick="toggleEye('logPass', this)" aria-label="Show password">
+            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="link-row"><a href="javascript:void(0)" onclick="go('forgot')">Forgot Password</a></div>
+
+      <button class="btn btn-red" onclick="submitLogin()">SIGN IN</button>
+
+      <div class="auth-foot">
+        Don't have an account?<br><br>
+        <a href="javascript:void(0)" onclick="go('register')">CREATE ACCOUNT</a>
+      </div>
+      <div class="auth-foot" style="margin-top:14px">
+        <a href="javascript:void(0)" onclick="go('admin-login')" style="color:var(--muted);font-size:11.5px">ADMINISTRATOR</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE: FORGOT PASSWORD
+       ============================================================ -->
+  <section id="page-forgot" class="page">
+    <div class="auth">
+      <div class="auth-head">
+        <div class="brand-lg">MACROPAYS</div>
+        <p>RESET YOUR PASSWORD</p>
+      </div>
+
+      <div class="field">
+        <label>EMAIL ADDRESS</label>
+        <input id="forgotEmail" class="input" type="email" placeholder="Enter your registered email">
+      </div>
+
+      <button class="btn btn-red" onclick="submitForgot()">SEND RESET LINK</button>
+
+      <div class="auth-foot"><a href="javascript:void(0)" onclick="go('login')">BACK TO LOG IN</a></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE: DASHBOARD
+       ============================================================ -->
+  <section id="page-dashboard" class="page">
+    <header class="topbar">
+      <div class="brand">MACROPAYS</div>
+      <button class="icon-btn" onclick="logout()">LOG OUT</button>
+    </header>
+
+    <!-- 1. TOTAL BALANCE -->
+    <div class="balance-card">
+      <div class="bal-label">TOTAL BALANCE (NGN)</div>
+      <div class="bal-amount" id="dashBalance">₦0.00</div>
+    </div>
+
+    <!-- 2 & 3. MINE / WITHDRAW -->
+    <div class="action-row">
+      <button class="btn btn-red big" onclick="go('mine')">MINE</button>
+      <button class="btn btn-grey big" onclick="go('withdraw')">WITHDRAW</button>
+    </div>
+
+    <div class="pad">
+      <!-- 4. MINING EARNINGS -->
+      <div class="section-title">MINING EARNINGS</div>
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="k">TOTAL EARNINGS</div>
+          <div class="v red" id="statTotalEarnings">₦0.00</div>
+        </div>
+        <div class="stat">
+          <div class="k">TOTAL MINING EARNINGS</div>
+          <div class="v" id="statTotalMining">₦0.00</div>
+        </div>
+        <div class="stat">
+          <div class="k">TODAY'S MINING EARNINGS</div>
+          <div class="v" id="statTodayMining">₦0.00</div>
+        </div>
+        <div class="stat">
+          <div class="k">TOTAL SUCCESSFUL WITHDRAWALS</div>
+          <div class="v" id="statTotalWithdrawn">₦0.00</div>
+        </div>
+        <div class="stat full">
+          <div class="k">PENDING WITHDRAWALS</div>
+          <div class="v red" id="statPendingWithdrawals">₦0.00</div>
+        </div>
+      </div>
+
+      <!-- 5. RECENT TRANSACTIONS -->
+      <div class="section-title">RECENT TRANSACTIONS</div>
+      <div class="card" id="recentTx"></div>
+
+      <!-- 6. TRANSACTION HISTORY -->
+      <div class="section-title">TRANSACTION HISTORY</div>
+      <button class="btn btn-outline" onclick="go('history')">VIEW FULL TRANSACTION HISTORY</button>
+
+      <!-- 7. PAYMENT VERIFICATION NOTIFICATIONS -->
+      <div class="section-title">PAYMENT VERIFICATION NOTIFICATIONS</div>
+      <div id="notifArea"></div>
+
+      <!-- 8. REFERRAL SECTION -->
+      <div class="section-title">REFERRAL</div>
+      <div class="card">
+        <div class="mini-label">MY REFERRAL CODE</div>
+        <div class="copy-box">
+          <div class="val" id="refCode">—</div>
+          <button class="copy-btn" onclick="copyText(document.getElementById('refCode').textContent, this)">COPY</button>
+        </div>
+
+        <div class="mini-label" style="margin-top:16px">MY REFERRAL LINK</div>
+        <div class="copy-box">
+          <div class="val" id="refLink">—</div>
+          <button class="copy-btn" onclick="copyText(document.getElementById('refLink').textContent, this)">COPY</button>
+        </div>
+
+        <div class="stat-grid" style="margin-top:16px">
+          <div class="stat">
+            <div class="k">TOTAL SUCCESSFUL REFERRALS</div>
+            <div class="v" id="refCount">0</div>
+          </div>
+          <div class="stat">
+            <div class="k">TOTAL REFERRAL BONUSES EARNED</div>
+            <div class="v red" id="refBonus">₦0.00</div>
+          </div>
+        </div>
+
+        <div class="mini-label" style="margin-top:18px">REFERRAL TRANSACTION HISTORY</div>
+        <div id="refHistory" style="margin-top:6px"></div>
+      </div>
+
+      <!-- 9. TG SUPPORT -->
+      <div class="section-title">TG SUPPORT</div>
+      <div class="support-card">
+        <div class="tg-ico">
+          <svg viewBox="0 0 24 24"><path d="M9.04 15.47l-.38 4.03c.54 0 .77-.23 1.05-.5l2.51-2.41 5.2 3.81c.95.53 1.63.25 1.89-.88l3.42-16.02.01-.01c.31-1.41-.51-1.96-1.43-1.62L1.9 9.6c-1.37.53-1.35 1.29-.23 1.63l4.86 1.52L17.8 5.5c.53-.35 1.02-.16.62.19L9.04 15.47z"/></svg>
+        </div>
+        <h4>Contact Support</h4>
+        <p>Need help with your account, mining, withdrawals or payments? Our support team is available on Telegram.</p>
+        <button class="btn btn-red" id="tgBtn" onclick="openTelegram()">CONTACT SUPPORT</button>
+      </div>
+
+      <!-- 10. DIRECT MACROPAYS WEBSITE LINK -->
+      <div class="section-title">MACROPAYS WEBSITE LINK</div>
+      <div class="card">
+        <div class="mini-label">PERMANENT WEBSITE URL</div>
+        <div class="copy-box">
+          <div class="val" id="siteLink">—</div>
+          <button class="copy-btn" onclick="copyText(document.getElementById('siteLink').textContent, this)">COPY</button>
+        </div>
+      </div>
+
+      <div style="height:24px"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE: MINING
+       ============================================================ -->
+  <section id="page-mine" class="page">
+    <header class="topbar">
+      <button class="back" onclick="go('dashboard')">‹</button>
+      <div class="brand">MACROPAYS</div>
+      <span style="width:38px"></span>
+    </header>
+
+    <div class="pad">
+      <h2 class="mine-title">TAP TO EARN ₦1,000 PER TAP</h2>
+
+      <div class="card">
+        <div class="mini-label">YOUR MINING EARNINGS</div>
+        <div class="mine-earned" id="mineEarned">₦0 / ₦200,000</div>
+        <div class="progress"><span id="mineBar"></span></div>
+        <div class="mine-taps">TAPS COMPLETED: <b id="mineTaps">0 / 200</b></div>
+      </div>
+
+      <div class="pentagon-wrap">
+        <button class="pentagon" id="tapBtn" onclick="doTap()">
+          <span class="pentagon-in">TAP</span>
+        </button>
+      </div>
+
+      <div class="claim-wrap hidden" id="claimWrap">
+        <button class="claim-btn" onclick="showCelebration()">CLAIM ₦200,000</button>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <div class="mini-label">MINING RULES</div>
+        <p style="font-size:12px;font-weight:600;color:var(--muted);line-height:1.7;margin-top:8px">
+          Each successful tap earns exactly ₦1,000. The daily mining limit is ₦200,000.
+          The next mining cycle becomes available at 12:00 AM Nigerian time.
+          Your previously earned money is never removed.
+        </p>
+      </div>
+      <div style="height:16px"></div>
+    </div>
+
+    <!-- CELEBRATION POPUP -->
+    <div class="celebrate hidden" id="celebrate">
+      <div class="celebrate-card">
+        <h3>CONGRATULATIONS!</h3>
+        <p>You've successfully claimed ₦200,000!</p>
+        <p class="sub">Come back tomorrow to continue mining.</p>
+        <button class="btn btn-red" onclick="hideCelebration()">OK</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE: WITHDRAW
+       ============================================================ -->
+  <section id="page-withdraw" class="page">
+    <header class="topbar">
+      <button class="back" onclick="go('dashboard')">‹</button>
+      <div class="brand">MACROPAYS</div>
+      <span style="width:38px"></span>
+    </header>
+
+    <div class="pad">
+      <div class="section-title" style="margin-top:6px">WITHDRAWAL</div>
+
+      <div class="card">
+        <div class="mini-label">MINIMUM WITHDRAWAL AMOUNT: ₦100,000</div>
+
+        <div class="field" style="margin-top:14px">
+          <label>BANK NAME</label>
+          <div class="input-wrap">
+            <input id="wBank" class="input" type="text" placeholder="Search your bank" autocomplete="off"
+                   oninput="filterBanks()" onfocus="filterBanks()">
+          </div>
+          <div id="bankList" class="dropdown hidden"></div>
+        </div>
+
+        <div class="field">
+          <label>ACCOUNT NUMBER</label>
+          <input id="wAcctNo" class="input" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit account number">
+        </div>
+
+        <div class="field">
+          <label>ACCOUNT HOLDER'S NAME</label>
+          <input id="wAcctName" class="input" type="text" placeholder="Enter account holder's name">
+        </div>
+
+        <div class="field">
+          <label>WITHDRAWAL AMOUNT</label>
+          <input id="wAmount" class="input" type="tel" inputmode="numeric" placeholder="Enter amount (minimum ₦100,000)" oninput="updateFeePreview()">
+        </div>
+
+        <button class="btn btn-red" id="wProceedBtn" onclick="withdrawAction()">PROCEED</button>
+      </div>
+
+      <!-- PIN ACTIVATION FEE -->
+      <div class="section-title">PIN ACTIVATION FEE</div>
+      <div class="card">
+        <div class="mini-label">WITHDRAWAL AMOUNT</div>
+        <div class="mine-earned" style="font-size:20px" id="feeAmount">₦0.00</div>
+        <div class="mini-label" style="margin-top:16px">ACTIVATION FEE</div>
+        <div class="mine-earned" style="font-size:24px;color:var(--red)" id="feeValue">₦11,880.00</div>
+        <p style="font-size:11.5px;color:var(--muted);font-weight:600;margin-top:10px">
+          The activation fee is calculated automatically based on your withdrawal amount.
+        </p>
+      </div>
+
+      <div style="height:16px"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE: TRANSACTION CODE
+       ============================================================ -->
+  <section id="page-code" class="page">
+    <header class="topbar">
+      <button class="back" onclick="go('withdraw')">‹</button>
+      <div class="brand">MACROPAYS</div>
+      <span style="width:38px"></span>
+    </header>
+
+    <div class="pad">
+      <h2 class="mine-title">ENTER YOUR WITHDRAWAL CODE</h2>
+
+      <div class="card" style="text-align:center">
+        <div class="mini-label">WITHDRAWAL AMOUNT</div>
+        <div class="mine-earned" style="font-size:22px" id="codeAmount">₦0.00</div>
+        <div class="code-display" id="codeDisplay"></div>
+        <p style="font-size:11.5px;color:var(--muted);font-weight:600">Enter the six-digit code issued to your account.</p>
+      </div>
+
+      <div class="keypad">
+        <button class="key" onclick="codeKey('1')">1</button>
+        <button class="key" onclick="codeKey('2')">2</button>
+        <button class="key" onclick="codeKey('3')">3</button>
+        <button class="key" onclick="codeKey('4')">4</button>
+        <button class="key" onclick="codeKey('5')">5</button>
+        <button class="key" onclick="codeKey('6')">6</button>
+        <button class="key" onclick="codeKey('7')">7</button>
+        <button class="key" onclick="codeKey('8')">8</button>
+        <button class="key" onclick="codeKey('9')">9</button>
+        <button class="key del" onclick="codeDelete()">DELETE</button>
+        <button class="key" onclick="codeKey('0')">0</button>
+        <button class="key act" onclick="codeConfirm()">CONFIRM</button>
+      </div>
+
+      <div id="codeAlert"></div>
+
+      <div style="text-align:center;margin-top:22px">
+        <a href="javascript:void(0)" onclick="go('pininfo')" style="font-size:11.5px;font-weight:800;color:var(--muted)">Transaction PIN Information</a>
+      </div>
+
+      <div style="height:16px"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE: BUY CODE
+       ============================================================ -->
+  <section id="page-buycode" class="page">
+    <header class="topbar">
+      <button class="back" onclick="go('withdraw')">‹</button>
+      <div class="brand">MACROPAYS</div>
+      <span style="width:38px"></span>
+    </header>
+
+    <div class="pad">
+      <h2 class="mine-title">BUY CODE</h2>
+
+      <!-- PIN ACTIVATION FEE -->
+      <div class="section-title" style="margin-top:0">PIN ACTIVATION FEE</div>
+      <div class="card">
+        <div class="mini-label">WITHDRAWAL AMOUNT</div>
+        <div class="mine-earned" style="font-size:20px" id="buyFeeAmount">₦100,000.00</div>
+        <div class="mini-label" style="margin-top:16px">ACTIVATION FEE</div>
+        <div class="mine-earned" style="font-size:26px;color:var(--red)" id="buyFeeValue">₦11,880.00</div>
+        <p style="font-size:11.5px;color:var(--muted);font-weight:600;margin-top:10px">
+          Pay the exact activation fee below to receive your withdrawal code.
+        </p>
+      </div>
+
+      <!-- PIN PAYMENT ACCOUNT -->
+      <div class="section-title">PIN PAYMENT ACCOUNT</div>
+      <div class="card" id="payAccountCard"></div>
+
+      <!-- UPLOAD PROOF OF PAYMENT -->
+      <div class="section-title">UPLOAD PROOF OF PAYMENT</div>
+      <div class="card">
+        <p style="font-size:13px;font-weight:700">Upload a clear screenshot or photo of your transfer receipt.</p>
+
+        <div class="warn-red">DO NOT MAKE THIS PAYMENT USING OPAY, IT WILL BE DECLINED BY MACROPAYS.</div>
+
+        <div class="upload-box">
+          <div class="u-ico">⬆</div>
+          <p>JPG, JPEG, PNG, WEBP · Max 5MB</p>
+          <button class="btn btn-red" style="margin-top:14px" onclick="document.getElementById('proofFile').click()">UPLOAD PAYMENT RECEIPT</button>
+          <input id="proofFile" type="file" accept="image/jpeg,image/jpg,image/png,image/webp" class="hidden" onchange="handleProof(event)">
+        </div>
+
+        <div class="preview hidden" id="proofPreview"><img id="proofImg" alt="Payment receipt preview"></div>
+
+        <button class="btn btn-red" style="margin-top:16px" onclick="confirmPayment()">CONFIRM PAYMENT</button>
+      </div>
+
+      <div id="submissionResult" style="margin-top:16px"></div>
+
+      <button class="btn btn-grey" style="margin-top:20px" onclick="go('withdraw')">RETURN TO WITHDRAWAL SECTION</button>
+      <div style="height:16px"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE: TRANSACTION PIN INFORMATION
+       ============================================================ -->
+  <section id="page-pininfo" class="page">
+    <header class="topbar">
+      <button class="back" onclick="go('dashboard')">‹</button>
+      <div class="brand">MACROPAYS</div>
+      <span style="width:38px"></span>
+    </header>
+    <div class="pad">
+      <h2 class="mine-title">YOUR TRANSACTION PIN</h2>
+      <div class="card">
+        <p style="font-size:13.5px;font-weight:600;line-height:1.85">
+          Your transaction PIN is personal and confidential. It is intended exclusively for your account and must never be shared with another person. Keep your PIN secure and do not disclose it to anyone claiming to represent MACROPAYS.
+        </p>
+        <p style="font-size:13.5px;font-weight:600;line-height:1.85;margin-top:14px">
+          Transaction verification is required to protect your account and funds before any withdrawal is processed.
+        </p>
+      </div>
+      <div style="height:16px"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE: TRANSACTION HISTORY
+       ============================================================ -->
+  <section id="page-history" class="page">
+    <header class="topbar">
+      <button class="back" onclick="go('dashboard')">‹</button>
+      <div class="brand">MACROPAYS</div>
+      <span style="width:38px"></span>
+    </header>
+    <div class="pad">
+      <h2 class="mine-title">TRANSACTION HISTORY</h2>
+      <div class="card" id="historyList"></div>
+      <div style="height:16px"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE: SUPPORT
+       ============================================================ -->
+  <section id="page-support" class="page">
+    <header class="topbar">
+      <button class="back" onclick="go('dashboard')">‹</button>
+      <div class="brand">MACROPAYS</div>
+      <span style="width:38px"></span>
+    </header>
+    <div class="pad">
+      <h2 class="mine-title">TG SUPPORT</h2>
+      <div class="support-card">
+        <div class="tg-ico">
+          <svg viewBox="0 0 24 24"><path d="M9.04 15.47l-.38 4.03c.54 0 .77-.23 1.05-.5l2.51-2.41 5.2 3.81c.95.53 1.63.25 1.89-.88l3.42-16.02.01-.01c.31-1.41-.51-1.96-1.43-1.62L1.9 9.6c-1.37.53-1.35 1.29-.23 1.63l4.86 1.52L17.8 5.5c.53-.35 1.02-.16.62.19L9.04 15.47z"/></svg>
+        </div>
+        <h4>Contact Support</h4>
+        <p>Need help with your account, mining, withdrawals or payments? Our support team is available on Telegram.</p>
+        <button class="btn btn-red" onclick="openTelegram()">CONTACT SUPPORT</button>
+      </div>
+      <div style="height:16px"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE: ADMIN LOGIN
+       ============================================================ -->
+  <section id="page-admin-login" class="page">
+    <div class="auth">
+      <div class="auth-head">
+        <div class="brand-lg">MACROPAYS</div>
+        <p>ADMINISTRATOR ACCESS</p>
+      </div>
+
+      <div class="field">
+        <label>EMAIL</label>
+        <input id="admEmail" class="input" type="email" placeholder="Administrator email">
+      </div>
+
+      <div class="field">
+        <label>PASSWORD</label>
+        <div class="input-wrap">
+          <input id="admPass" class="input" type="password" placeholder="Administrator password">
+          <button class="eye" type="button" onclick="toggleEye('admPass', this)">
+            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>SECRET CODE</label>
+        <div class="input-wrap">
+          <input id="admSecret" class="input" type="password" placeholder="Enter secret code">
+          <button class="eye" type="button" onclick="toggleEye('admSecret', this)">
+            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button class="btn btn-red" onclick="adminLogin()">SIGN IN</button>
+      <div class="auth-foot"><a href="javascript:void(0)" onclick="go('login')">BACK TO USER LOGIN</a></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE: ADMIN DASHBOARD
+       ============================================================ -->
+  <section id="page-admin" class="page">
+    <div class="admin-shell">
+      <aside class="admin-side">
+        <div class="brand">MACROPAYS</div>
+        <button class="admin-tab active" data-tab="overview" onclick="adminTab('overview')">Dashboard Overview</button>
+        <button class="admin-tab" data-tab="users" onclick="adminTab('users')">User Management</button>
+        <button class="admin-tab" data-tab="submissions" onclick="adminTab('submissions')">Payment Submissions</button>
+        <button class="admin-tab" data-tab="gallery" onclick="adminTab('gallery')">Proof of Payment Gallery</button>
+        <button class="admin-tab" data-tab="pins" onclick="adminTab('pins')">PIN Management</button>
+        <button class="admin-tab" data-tab="withdrawals" onclick="adminTab('withdrawals')">Withdrawal Management</button>
+        <button class="admin-tab" data-tab="mining" onclick="adminTab('mining')">Mining Monitoring</button>
+        <button class="admin-tab" data-tab="referrals" onclick="adminTab('referrals')">Referral Management</button>
+        <button class="admin-tab" data-tab="transactions" onclick="adminTab('transactions')">Transaction History</button>
+        <button class="admin-tab" data-tab="payaccount" onclick="adminTab('payaccount')">Payment Account Settings</button>
+        <button class="admin-tab" data-tab="fees" onclick="adminTab('fees')">PIN Activation Fee Settings</button>
+        <button class="admin-tab" data-tab="telegram" onclick="adminTab('telegram')">Telegram Support Settings</button>
+        <button class="admin-tab" data-tab="branding" onclick="adminTab('branding')">Email Branding</button>
+        <button class="admin-tab" data-tab="audit" onclick="adminTab('audit')">Administrative Audit Logs</button>
+        <button class="admin-tab" style="color:var(--red);margin-top:12px" onclick="adminLogout()">LOG OUT</button>
+      </aside>
+      <main class="admin-main" id="adminContent"></main>
+    </div>
+  </section>
+
+</div><!-- /app -->
+
+<!-- MOBILE BOTTOM NAVIGATION -->
+<nav class="bottom-nav hidden" id="bottomNav">
+  <button class="nav-item" data-nav="dashboard" onclick="go('dashboard')">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>HOME
+  </button>
+  <button class="nav-item" data-nav="mine" onclick="go('mine')">
+    <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>MINE
+  </button>
+  <button class="nav-item" data-nav="withdraw" onclick="go('withdraw')">
+    <svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>WITHDRAW
+  </button>
+  <button class="nav-item" data-nav="history" onclick="go('history')">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>HISTORY
+  </button>
+  <button class="nav-item" data-nav="support" onclick="go('support')">
+    <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 01-8.5 8.5H8l-4 3v-6.2A8.5 8.5 0 1121 11.5z"/></svg>SUPPORT
+  </button>
+</nav>
+
+<div id="confettiLayer"></div>
+<div id="modalLayer"></div>
+
+<script>
+/* ================================================================
+   MACROPAYS — APPLICATION LOGIC
+   Frontend-only. All data persists in localStorage.
+   ================================================================ */
+
+/* ---------------- CONFIG ---------------- */
+var STORE_KEY   = 'macropays_v1';
+var SESSION_KEY = 'macropays_uid';
+var ADMIN_KEY   = 'macropays_admin';
+
+/* Administrator credentials (separate from user login) */
+var ADMIN_EMAIL    = 'royalajibade@gmail.com';
+var ADMIN_PASSWORD = 'MacroPays@Admin2024';
+var ADMIN_SECRET   = 'MP-SECRET-2024';
+
+var DAILY_LIMIT      = 200000;
+var PER_TAP          = 1000;
+var MAX_TAPS         = 200;
+var REFERRAL_BONUS   = 1000;
+
+var NIGERIAN_BANKS = [
+  'Access Bank','Carbon','Citibank Nigeria','Ecobank Nigeria','Eyowo','FairMoney',
+  'Fidelity Bank','First Bank of Nigeria','First City Monument Bank (FCMB)','Globus Bank',
+  'Guaranty Trust Bank (GTB)','Heritage Bank','Jaiz Bank','Keystone Bank','Kuda Bank',
+  'Lotus Bank','Mint MFB','Moniepoint MFB','OPay','Optima Bank','PalmPay','Parallex Bank',
+  'Polaris Bank','Premium Trust Bank','Providus Bank','Rubies MFB','Safe Haven MFB',
+  'Sparkle','Stanbic IBTC Bank','Standard Chartered Bank','Sterling Bank','SunTrust Bank',
+  'TAJBank','Titan Trust Bank','Union Bank of Nigeria','United Bank for Africa (UBA)',
+  'Unity Bank','VFD MFB','Wema Bank','Zenith Bank'
+];
+
+/* ---------------- STATE ---------------- */
+var DB = null;
+var CURRENT = localStorage.getItem(SESSION_KEY) || null;
+var ADMIN_SESSION = localStorage.getItem(ADMIN_KEY) === '1';
+var pendingRegistration = null;
+var draftWithdrawal = null;
+var activeWithdrawalId = null;
+var codeInput = [];
+var proofDataUrl = null;
+var proceedValidated = false;
+var currentAdminTab = 'overview';
+
+/* ---------------- PERSISTENCE ---------------- */
+function defaultDB(){
+  return {
+    users: [],
+    transactions: [],
+    withdrawals: [],
+    codes: [],
+    submissions: [],
+    audit: [],
+    adminFails: 0,
+    adminLocked: false,
+    settings: {
+      paymentAccount: { bankName:'', accountNumber:'', accountName:'', reference:'' },
+      telegram: '',
+      fees: { minWithdrawal:100000, baseWithdrawal:100000, baseFee:11880, perThousand:200 },
+      emailBranding: 'MACROPAYS'
+    }
+  };
+}
+
+function loadDB(){
+  var raw;
+  try{
+    raw = localStorage.getItem(STORE_KEY);
+    DB = raw ? JSON.parse(raw) : defaultDB();
+  }catch(e){ DB = defaultDB(); }
+  var d = defaultDB();
+  DB.users        = DB.users        || [];
+  DB.transactions = DB.transactions || [];
+  DB.withdrawals  = DB.withdrawals  || [];
+  DB.codes        = DB.codes        || [];
+  DB.submissions  = DB.submissions  || [];
+  DB.audit        = DB.audit        || [];
+  DB.settings     = Object.assign(d.settings, DB.settings || {});
+  DB.settings.paymentAccount = Object.assign(d.settings.paymentAccount, DB.settings.paymentAccount || {});
+  DB.settings.fees = Object.assign(d.settings.fees, DB.settings.fees || {});
+  if(typeof DB.adminFails !== 'number') DB.adminFails = 0;
+  if(typeof DB.adminLocked !== 'boolean') DB.adminLocked = false;
+  if(!DB.settings.emailBranding) DB.settings.emailBranding = 'MACROPAYS';
+}
+function saveDB(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(DB)); }
+  catch(e){ console.warn('Storage limit reached'); }
+}
+
+/* ---------------- HELPERS ---------------- */
+function fmt(n){
+  return '₦' + Number(n||0).toLocaleString('en-NG',{minimumFractionDigits:2, maximumFractionDigits:2});
+}
+function fmt0(n){
+  return '₦' + Math.round(Number(n||0)).toLocaleString('en-NG');
+}
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function refNo(){ return 'MP' + Math.random().toString(36).slice(2,10).toUpperCase(); }
+function nowDate(){
+  return new Date().toLocaleDateString('en-GB',{timeZone:'Africa/Lagos',day:'2-digit',month:'short',year:'numeric'});
+}
+function nowTime(){
+  return new Date().toLocaleTimeString('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit'});
+}
+function todayLagos(){
+  return new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Lagos'});
+}
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function siteURL(){
+  return location.href.split('?')[0].split('#')[0];
+}
+function me(){
+  return DB.users.find(function(u){ return u.id === CURRENT; }) || null;
+}
+function toggleEye(inputId, btn){
+  var el = document.getElementById(inputId);
+  el.type = el.type === 'password' ? 'text' : 'password';
+  btn.style.color = el.type === 'text' ? 'var(--red)' : 'var(--muted)';
+}
+function copyText(text, btn){
+  var done = function(){
+    if(btn){
+      var original = btn.textContent;
+      btn.textContent = 'COPIED';
+      btn.classList.add('done');
+      setTimeout(function(){ btn.textContent = original; btn.classList.remove('done'); }, 1600);
+    }
+    toast('Copied to clipboard');
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, done){
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta); done();
+}
+function toast(msg){
+  var el = document.createElement('div');
+  el.textContent = msg;
+  el.style.cssText = 'position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#12141A;color:#fff;'+
+    'padding:11px 18px;border-radius:12px;font-size:12.5px;font-weight:800;z-index:950;'+
+    'box-shadow:0 12px 28px rgba(0,0,0,.25);transition:.3s;max-width:88vw;text-align:center';
+  document.body.appendChild(el);
+  setTimeout(function(){ el.style.opacity='0'; }, 1400);
+  setTimeout(function(){ el.remove(); }, 1800);
+}
+function addAudit(message){
+  DB.audit.push({
+    id: uid(),
+    message: message,
+    admin: ADMIN_EMAIL,
+    date: nowDate(),
+    time: nowTime(),
+    ts: Date.now()
+  });
+}
+
+/* ---------------- CONFETTI ---------------- */
+function confetti(duration){
+  var layer = document.getElementById('confettiLayer');
+  layer.innerHTML = '';
+  var colors = ['#D81E2C','#FF6B6B','#FFD166','#FFFFFF','#A8121D','#FFB3B9'];
+  for(var i=0;i<110;i++){
+    var piece = document.createElement('i');
+    piece.style.left = (Math.random()*100) + '%';
+    piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+    piece.style.animationDelay = (Math.random()*0.9) + 's';
+    piece.style.animationDuration = (1.7 + Math.random()*1.7) + 's';
+    piece.style.width = (5 + Math.random()*8) + 'px';
+    piece.style.height = (8 + Math.random()*11) + 'px';
+    piece.style.opacity = 0.55 + Math.random()*0.45;
+    layer.appendChild(piece);
+  }
+  var life = duration || 3000;
+  setTimeout(function(){ layer.innerHTML = ''; }, life + 1200);
+}
+
+/* ---------------- MODALS ---------------- */
+function showReferralModal(){
+  document.getElementById('modalLayer').innerHTML =
+    '<div class="modal">' +
+      '<div class="modal-card">' +
+        '<h3>Congratulations! You just earned ₦1,000 from the referral link bonus!</h3>' +
+        '<button class="ok" onclick="closeReferralModal()">OK</button>' +
+      '</div>' +
+    '</div>';
+}
+function closeReferralModal(){
+  document.getElementById('modalLayer').innerHTML = '';
+}
+
+/* ---------------- ROUTING ---------------- */
+var AUTH_PAGES = ['register','login','verify','forgot','admin-login','admin'];
+
+function go(page){
+  if(!DB) loadDB();
+
+  if(AUTH_PAGES.indexOf(page) === -1 && !me()){
+    page = 'login';
+  }
+  if(page === 'admin' && !ADMIN_SESSION){
+    page = 'admin-login';
+  }
+
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  var target = document.getElementById('page-' + page);
+  if(target) target.classList.add('active');
+
+  var app = document.getElementById('app');
+  app.classList.toggle('wide', page === 'admin');
+
+  var nav = document.getElementById('bottomNav');
+  var showNav = !!me() && ['register','login','verify','forgot','admin-login','admin'].indexOf(page) === -1;
+  nav.classList.toggle('hidden', !showNav);
+  document.querySelectorAll('.nav-item').forEach(function(n){
+    n.classList.toggle('active', n.dataset.nav === page);
+  });
+
+  window.scrollTo(0,0);
+
+  if(page === 'dashboard') renderDashboard();
+  if(page === 'mine')      renderMine();
+  if(page === 'withdraw')  renderWithdraw();
+  if(page === 'code')      renderCodePage();
+  if(page === 'buycode')   renderBuyCode();
+  if(page === 'history')   renderHistory();
+  if(page === 'admin')     adminTab(currentAdminTab || 'overview');
+}
+
+/* ================================================================
+   AUTHENTICATION
+   ================================================================ */
+function submitRegister(){
+  var name  = document.getElementById('regName').value.trim();
+  var email = document.getElementById('regEmail').value.trim().toLowerCase();
+  var phone = document.getElementById('regPhone').value.trim();
+  var pass  = document.getElementById('regPass').value;
+  var pass2 = document.getElementById('regPass2').value;
+  var ref   = document.getElementById('regRef').value.trim().toUpperCase();
+
+  if(!name)  return alert('Please enter your full name.');
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return alert('Please enter a valid email address.');
+  if(pass.length < 8) return alert('Password must be at least eight characters.');
+  if(pass !== pass2)  return alert('Passwords do not match.');
+
+  if(DB.users.some(function(u){ return u.email === email; })){
+    return alert('An account with this email already exists.');
+  }
+
+  var referredBy = null;
+  if(ref){
+    var inviter = DB.users.find(function(u){ return u.code === ref; });
+    if(!inviter) return alert('Invalid referral code.');
+    referredBy = inviter.id;
+  }
+
+  var code = 'MP' + Math.random().toString(36).slice(2,8).toUpperCase();
+  var verify = String(Math.floor(100000 + Math.random()*900000));
+
+  pendingRegistration = { name:name, email:email, phone:phone, pass:pass, referredBy:referredBy, code:code, verify:verify };
+  document.getElementById('verifyCodeShow').textContent = verify;
+  document.getElementById('verifyCode').value = '';
+  go('verify');
+}
+
+function confirmVerify(){
+  if(!pendingRegistration) return go('register');
+  var entered = document.getElementById('verifyCode').value.trim();
+  if(entered !== pendingRegistration.verify){
+    return alert('Incorrect verification code. Please try again.');
+  }
+
+  var p = pendingRegistration;
+  var user = {
+    id: uid(),
+    name: p.name,
+    email: p.email,
+    phone: p.phone,
+    password: p.pass,
+    code: p.code,
+    referredBy: p.referredBy,
+    balance: 0,
+    totalEarnings: 0,
+    totalMiningEarnings: 0,
+    totalReferral: 0,
+    status: 'active',
+    emailVerified: true,
+    createdAt: new Date().toISOString(),
+    mining: { date: todayLagos(), taps: 0, credited: false },
+    notifications: []
+  };
+  DB.users.push(user);
+
+  /* ---- Two-sided referral bonus ---- */
+  if(p.referredBy){
+    var inviter = DB.users.find(function(u){ return u.id === p.referredBy; });
+    if(inviter && inviter.id !== user.id){
+      inviter.balance       += REFERRAL_BONUS;
+      inviter.totalEarnings += REFERRAL_BONUS;
+      inviter.totalReferral += REFERRAL_BONUS;
+      inviter.notifications.push({
+        id: uid(),
+        type: 'referral',
+        title: 'Referral Bonus',
+        message: 'Congratulations! You just earned ₦1,000 from the referral link bonus!',
+        amount: REFERRAL_BONUS,
+        read: false,
+        date: nowDate(),
+        time: nowTime()
+      });
+      addTransaction(inviter.id, 'Referral Bonus', REFERRAL_BONUS, 'successful', 'Referral: ' + user.name);
+
+      user.balance       += REFERRAL_BONUS;
+      user.totalEarnings += REFERRAL_BONUS;
+      user.totalReferral += REFERRAL_BONUS;
+      user.notifications.push({
+        id: uid(),
+        type: 'referral',
+        title: 'Referral Bonus',
+        message: 'Congratulations! You just earned ₦1,000 from the referral link bonus!',
+        amount: REFERRAL_BONUS,
+        read: false,
+        date: nowDate(),
+        time: nowTime()
+      });
+      addTransaction(user.id, 'Referral Bonus', REFERRAL_BONUS, 'successful', 'Welcome referral bonus');
+    }
+  }
+
+  addAudit(user.email + ' registered a MACROPAYS account');
+  saveDB();
+
+  pendingRegistration = null;
+  CURRENT = user.id;
+  localStorage.setItem(SESSION_KEY, CURRENT);
+  go('dashboard');
+}
+
+function submitLogin(){
+  var idf = document.getElementById('logEmail').value.trim().toLowerCase();
+  var pass = document.getElementById('logPass').value;
+
+  if(!idf || !pass) return alert('Please enter your email and password.');
+
+  var user = DB.users.find(function(u){
+    return u.email === idf || u.name.toLowerCase() === idf;
+  });
+  if(!user) return alert('Account not found. Please check your details.');
+  if(user.password !== pass) return alert('Incorrect password.');
+  if(user.status === 'suspended') return alert('This account has been suspended. Please contact support.');
+
+  CURRENT = user.id;
+  localStorage.setItem(SESSION_KEY, CURRENT);
+  go('dashboard');
+}
+
+function submitForgot(){
+  var email = document.getElementById('forgotEmail').value.trim().toLowerCase();
+  if(!email) return alert('Please enter your email address.');
+  var user = DB.users.find(function(u){ return u.email === email; });
+  if(!user) return alert('No account found with that email address.');
+  alert('A password reset link has been sent to ' + email + ' by MACROPAYS.');
+  go('login');
+}
+
+function logout(){
+  CURRENT = null;
+  localStorage.removeItem(SESSION_KEY);
+  go('login');
+}
+
+/* ================================================================
+   TRANSACTIONS
+   ================================================================ */
+function addTransaction(userId, type, amount, status, note){
+  DB.transactions.push({
+    id: uid(),
+    userId: userId,
+    type: type,
+    amount: amount,
+    status: status || 'successful',
+    reference: refNo(),
+    note: note || '',
+    date: nowDate(),
+    time: nowTime(),
+    ts: Date.now()
+  });
+}
+function userTransactions(userId){
+  return DB.transactions
+    .filter(function(t){ return t.userId === userId; })
+    .sort(function(a,b){ return b.ts - a.ts; });
+}
+function statusClass(status){
+  if(status === 'successful' || status === 'approved' || status === 'active') return 's';
+  if(status === 'pending' || status === 'processing' || status === 'awaiting-code') return 'p';
+  return 'f';
+}
+
+/* ================================================================
+   MINING
+   ================================================================ */
+function syncMining(user){
+  if(!user.mining) user.mining = { date: todayLagos(), taps: 0, credited: false };
+  if(user.mining.date !== todayLagos()){
+    user.mining = { date: todayLagos(), taps: 0, credited: false };
+    saveDB();
+  }
+  return user.mining;
+}
+
+function doTap(){
+  var user = me();
+  if(!user) return;
+  var m = syncMining(user);
+  if(m.taps >= MAX_TAPS) return;
+
+  m.taps += 1;
+
+  if(m.taps >= MAX_TAPS && !m.credited){
+    m.credited = true;
+    user.balance           += DAILY_LIMIT;
+    user.totalEarnings     += DAILY_LIMIT;
+    user.totalMiningEarnings += DAILY_LIMIT;
+    addTransaction(user.id, 'Mining Reward', DAILY_LIMIT, 'successful', 'Daily mining cycle completed');
+    saveDB();
+    confetti(3000);
+    renderMine();
+    setTimeout(showCelebration, 250);
+    return;
+  }
+
+  saveDB();
+  renderMine();
+}
+
+function renderMine(){
+  var user = me();
+  if(!user) return;
+  var m = syncMining(user);
+  var earned = m.taps * PER_TAP;
+
+  document.getElementById('mineEarned').textContent = fmt0(earned) + ' / ' + fmt0(DAILY_LIMIT);
+  document.getElementById('mineTaps').textContent = m.taps + ' / ' + MAX_TAPS;
+  document.getElementById('mineBar').style.width = ((m.taps / MAX_TAPS) * 100) + '%';
+
+  var tapBtn = document.getElementById('tapBtn');
+  var claimWrap = document.getElementById('claimWrap');
+
+  if(m.taps >= MAX_TAPS){
+    tapBtn.classList.add('disabled');
+    claimWrap.classList.remove('hidden');
+  } else {
+    tapBtn.classList.remove('disabled');
+    claimWrap.classList.add('hidden');
+  }
+}
+
+function showCelebration(){
+  var user = me();
+  if(!user) return;
+  var m = syncMining(user);
+  if(m.taps < MAX_TAPS) return;   /* never before full completion */
+  document.getElementById('celebrate').classList.remove('hidden');
+  confetti(3000);
+}
+function hideCelebration(){
+  document.getElementById('celebrate').classList.add('hidden');
+}
+
+/* ================================================================
+   DASHBOARD
+   ================================================================ */
+function renderDashboard(){
+  var user = me();
+  if(!user) return;
+
+  var m = syncMining(user);
+  var todayMining = m.taps * PER_TAP;
+
+  document.getElementById('dashBalance').textContent = fmt(user.balance);
+  document.getElementById('statTotalEarnings').textContent = fmt(user.totalEarnings);
+  document.getElementById('statTotalMining').textContent   = fmt(user.totalMiningEarnings);
+  document.getElementById('statTodayMining').textContent   = fmt(todayMining);
+
+  var successfulWithdrawals = DB.withdrawals
+    .filter(function(w){ return w.userId === user.id && w.status === 'successful'; })
+    .reduce(function(s,w){ return s + w.amount; }, 0);
+
+  var pendingWithdrawals = DB.withdrawals
+    .filter(function(w){
+      return w.userId === user.id && ['processing','pending','awaiting-code'].indexOf(w.status) !== -1;
+    })
+    .reduce(function(s,w){ return s + w.amount; }, 0);
+
+  document.getElementById('statTotalWithdrawn').textContent     = fmt(successfulWithdrawals);
+  document.getElementById('statPendingWithdrawals').textContent = fmt(pendingWithdrawals);
+
+  /* Recent transactions */
+  var recent = userTransactions(user.id).slice(0,5);
+  var recentEl = document.getElementById('recentTx');
+  if(!recent.length){
+    recentEl.innerHTML = '<div class="empty">No transactions yet.</div>';
+  } else {
+    recentEl.innerHTML = recent.map(function(t){
+      return '<div class="tx-row">' +
+        '<div class="tx-l">' +
+          '<div class="tx-ico">' + esc(t.type.charAt(0)) + '</div>' +
+          '<div style="min-width:0">' +
+            '<div class="tx-name">' + esc(t.type) + '</div>' +
+            '<div class="tx-sub">' + esc(t.date) + ' · ' + esc(t.time) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="text-align:right">' +
+          '<div class="tx-amt">' + fmt(t.amount) + '</div>' +
+          '<span class="badge ' + statusClass(t.status) + '">' + esc(t.status.toUpperCase()) + '</span>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  /* Payment verification notifications */
+  renderNotifications(user);
+
+  /* Referral */
+  document.getElementById('refCode').textContent = user.code;
+  document.getElementById('refLink').textContent = siteURL() + '?ref=' + user.code;
+  document.getElementById('siteLink').textContent = siteURL();
+
+  var successfulRefs = DB.users.filter(function(u){ return u.referredBy === user.id; }).length;
+  document.getElementById('refCount').textContent = successfulRefs;
+  document.getElementById('refBonus').textContent = fmt(user.totalReferral);
+
+  var refTx = userTransactions(user.id).filter(function(t){ return t.type === 'Referral Bonus'; });
+  var refHistEl = document.getElementById('refHistory');
+  if(!refTx.length){
+    refHistEl.innerHTML = '<div class="empty">No referral transactions yet.</div>';
+  } else {
+    refHistEl.innerHTML = refTx.map(function(t){
+      return '<div class="tx-row">' +
+        '<div class="tx-l">' +
+          '<div class="tx-ico">R</div>' +
+          '<div><div class="tx-name">' + esc(t.note || 'Referral Bonus') + '</div>' +
+          '<div class="tx-sub">' + esc(t.date) + ' · ' + esc(t.time) + '</div></div>' +
+        '</div>' +
+        '<div class="tx-amt">' + fmt(t.amount) + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  /* TG support */
+  var tgBtn = document.getElementById('tgBtn');
+  if(DB.settings.telegram){
+    tgBtn.textContent = 'CONTACT SUPPORT';
+    tgBtn.onclick = openTelegram;
+  } else {
+    tgBtn.textContent = 'Telegram support will be available shortly.';
+    tgBtn.onclick = function(){ alert('Telegram support will be available shortly.'); };
+  }
+
+  /* Referral bonus modal */
+  var unread = (user.notifications || []).find(function(n){ return !n.read && n.type === 'referral'; });
+  if(unread){
+    showReferralModal();
+    unread.read = true;
+    saveDB();
+  }
+}
+
+function renderNotifications(user){
+  var area = document.getElementById('notifArea');
+  var list = (user.notifications || []).slice().reverse();
+  if(!list.length){
+    area.innerHTML = '<div class="card"><div class="empty">No payment verification notifications.</div></div>';
+    return;
+  }
+  area.innerHTML = list.map(function(n){
+    var codeBlock = n.code
+      ? '<div class="copy-box" style="margin-top:10px">' +
+          '<div class="val" id="ncode_' + n.id + '">' + esc(n.code) + '</div>' +
+          '<button class="copy-btn" onclick="copyText(document.getElementById(\'ncode_' + n.id + '\').textContent, this)">COPY CODE</button>' +
+        '</div>'
+      : '';
+    return '<div class="card" style="margin-bottom:10px">' +
+      '<div class="mini-label">' + esc(n.title || 'Notification') + '</div>' +
+      '<p style="font-size:12.5px;font-weight:700;line-height:1.6;margin-top:8px">' + esc(n.message) + '</p>' +
+      codeBlock +
+      '<div class="tx-sub" style="margin-top:8px">' + esc(n.date || '') + ' · ' + esc(n.time || '') + '</div>' +
+    '</div>';
+  }).join('');
+}
+
+/* ================================================================
+   WITHDRAWAL
+   ================================================================ */
+function renderWithdraw(){
+  proceedValidated = false;
+  var btn = document.getElementById('wProceedBtn');
+  btn.textContent = 'PROCEED';
+  btn.onclick = withdrawAction;
+  updateFeePreview();
+}
+
+function filterBanks(){
+  var q = document.getElementById('wBank').value.trim().toLowerCase();
+  var listEl = document.getElementById('bankList');
+  var matches = NIGERIAN_BANKS.filter(function(b){
+    return b.toLowerCase().indexOf(q) !== -1;
+  }).slice(0, 40);
+  if(!matches.length){ listEl.classList.add('hidden'); listEl.innerHTML=''; return; }
+  listEl.innerHTML = matches.map(function(b){
+    return '<div onclick="selectBank(\'' + b.replace(/'/g,"\\'") + '\')">' + esc(b) + '</div>';
+  }).join('');
+  listEl.classList.remove('hidden');
+}
+function selectBank(name){
+  document.getElementById('wBank').value = name;
+  document.getElementById('bankList').classList.add('hidden');
+}
+document.addEventListener('click', function(e){
+  var listEl = document.getElementById('bankList');
+  if(listEl && !listEl.contains(e.target) && e.target.id !== 'wBank'){
+    listEl.classList.add('hidden');
+  }
+});
+
+function updateFeePreview(){
+  var amount = Number(document.getElementById('wAmount').value.replace(/[^0-9]/g,'')) || 0;
+  document.getElementById('feeAmount').textContent = fmt(amount);
+  document.getElementById('feeValue').textContent = fmt(calcFee(amount || DB.settings.fees.minWithdrawal));
+}
+
+function calcFee(amount){
+  var f = DB.settings.fees;
+  if(amount <= f.baseWithdrawal) return f.baseFee;
+  var extra = Math.ceil((amount - f.baseWithdrawal) / 1000);
+  return f.baseFee + (extra * f.perThousand);
+}
+
+function withdrawAction(){
+  var user = me();
+  if(!user) return;
+
+  var btn = document.getElementById('wProceedBtn');
+
+  if(!proceedValidated){
+    var bank = document.getElementById('wBank').value.trim();
+    var acctNo = document.getElementById('wAcctNo').value.trim();
+    var acctName = document.getElementById('wAcctName').value.trim();
+    var amount = Number(document.getElementById('wAmount').value.replace(/[^0-9]/g,''));
+
+    if(!bank) return alert('Please select your bank.');
+    if(NIGERIAN_BANKS.indexOf(bank) === -1) return alert('Please select a valid bank from the list.');
+    if(acctNo.length !== 10) return alert('Please enter a valid 10-digit account number.');
+    if(!acctName) return alert("Please enter the account holder's name.");
+    if(!amount) return alert('Please enter your withdrawal amount.');
+
+    var min = DB.settings.fees.minWithdrawal;
+    if(amount < min) return alert('Minimum withdrawal amount is ' + fmt0(min) + '.');
+    if(amount > user.balance) return alert('Insufficient balance for this withdrawal.');
+
+    draftWithdrawal = { bank:bank, acctNo:acctNo, acctName:acctName, amount:amount };
+    proceedValidated = true;
+    btn.textContent = 'WITHDRAW';
+    toast('Bank details validated successfully');
+    return;
+  }
+
+  /* create the withdrawal request and move to code entry */
+  var w = {
+    id: uid(),
+    userId: user.id,
+    amount: draftWithdrawal.amount,
+    bank: draftWithdrawal.bank,
+    accountNumber: draftWithdrawal.acctNo,
+    accountName: draftWithdrawal.acctName,
+    status: 'awaiting-code',
+    reference: refNo(),
+    date: nowDate(),
+    time: nowTime(),
+    ts: Date.now()
+  };
+  DB.withdrawals.push(w);
+  addTransaction(user.id, 'Withdrawal Request', w.amount, 'pending', 'Awaiting transaction code');
+  activeWithdrawalId = w.id;
+  codeInput = [];
+  saveDB();
+  go('code');
+}
+
+/* ================================================================
+   TRANSACTION CODE ENTRY
+   ================================================================ */
+function renderCodePage(){
+  var w = DB.withdrawals.find(function(x){ return x.id === activeWithdrawalId; });
+  document.getElementById('codeAmount').textContent = w ? fmt(w.amount) : fmt(0);
+  document.getElementById('codeAlert').innerHTML = '';
+  codeInput = [];
+  renderCodeDisplay();
+}
+
+function renderCodeDisplay(){
+  var el = document.getElementById('codeDisplay');
+  var html = '';
+  for(var i=0;i<6;i++){
+    var filled = codeInput[i] ? 'filled' : '';
+    html += '<div class="code-cell ' + filled + '">' + (codeInput[i] || '') + '</div>';
+  }
+  el.innerHTML = html;
+}
+
+function codeKey(d){
+  if(codeInput.length >= 6) return;
+  codeInput.push(d);
+  renderCodeDisplay();
+}
+function codeDelete(){
+  codeInput.pop();
+  renderCodeDisplay();
+}
+
+function codeConfirm(){
+  var user = me();
+  if(!user) return;
+  if(codeInput.length !== 6){
+    return showCodeError('Please enter all six digits.');
+  }
+  var entered = codeInput.join('');
+  var w = DB.withdrawals.find(function(x){ return x.id === activeWithdrawalId; });
+  if(!w) return showCodeError('Withdrawal request not found.');
+
+  var now = Date.now();
+  var code = DB.codes.find(function(c){
+    return c.code === entered &&
+      c.userId === user.id &&
+      !c.used &&
+      !c.revoked &&
+      (!c.expiresAt || new Date(c.expiresAt).getTime() > now);
+  });
+
+  if(!code){
+    return showCodeError('');
+  }
+
+  if(w.amount > user.balance){
+    return showCodeError('Insufficient balance.');
+  }
+
+  code.used = true;
+  code.usedAt = new Date().toISOString();
+  w.status = 'processing';
+  w.verifiedAt = new Date().toISOString();
+
+  user.balance -= w.amount;   /* reserve the exact amount */
+
+  addTransaction(user.id, 'Withdrawal Request', w.amount, 'processing', 'Code verified · ' + w.bank);
+  addAudit('Withdrawal ' + w.reference + ' authorised with transaction code for ' + user.email);
+  saveDB();
+
+  document.getElementById('codeAlert').innerHTML = '';
+  showWithdrawalSuccess(w);
+}
+
+function showCodeError(message){
+  var alertBox = document.getElementById('codeAlert');
+  alertBox.innerHTML =
+    '<div class="alert">' +
+      '<h4>INCORRECT CODE!</h4>' +
+      (message ? '<p style="font-size:12px;font-weight:700;margin-top:8px">' + esc(message) + '</p>' : '') +
+      '<button class="buy" onclick="go(\'buycode\')">BUY CODE?</button>' +
+    '</div>';
+}
+
+function showWithdrawalSuccess(w){
+  var masked = '******' + w.accountNumber.slice(-4);
+  document.getElementById('modalLayer').innerHTML =
+    '<div class="modal">' +
+      '<div class="modal-card neutral">' +
+        '<h3 style="color:var(--red);font-size:19px;letter-spacing:.6px">WITHDRAWAL SUCCESSFUL!</h3>' +
+        '<div style="text-align:left;margin-top:18px;font-size:12.5px;font-weight:700;line-height:2">' +
+          '<div><span style="color:var(--muted)">Amount Withdrawn:</span> <b>' + fmt(w.amount) + '</b></div>' +
+          '<div><span style="color:var(--muted)">Bank Name:</span> <b>' + esc(w.bank) + '</b></div>' +
+          '<div><span style="color:var(--muted)">Account Number:</span> <b>' + esc(masked) + '</b></div>' +
+          '<div><span style="color:var(--muted)">Transaction Reference:</span> <b>' + esc(w.reference) + '</b></div>' +
+          '<div><span style="color:var(--muted)">Date:</span> <b>' + esc(w.date) + '</b></div>' +
+          '<div><span style="color:var(--muted)">Time:</span> <b>' + esc(w.time) + '</b></div>' +
+          '<div style="margin-top:10px"><span style="color:var(--muted)">Status:</span> <span class="badge p">PROCESSING</span></div>' +
+        '</div>' +
+        '<button class="ok" style="background:var(--red);color:#fff;width:100%;padding:14px;border-radius:13px;font-weight:900;font-size:14px;letter-spacing:.8px;margin-top:20px" onclick="closeReferralModal();go(\'dashboard\')">DONE</button>' +
+      '</div>' +
+    '</div>';
+}
+
+/* ================================================================
+   BUY CODE + PIN PAYMENT ACCOUNT + PROOF OF PAYMENT
+   ================================================================ */
+function renderBuyCode(){
+  var w = DB.withdrawals.find(function(x){ return x.id === activeWithdrawalId; });
+  var amount = w ? w.amount : DB.settings.fees.minWithdrawal;
+
+  document.getElementById('buyFeeAmount').textContent = fmt(amount);
+  document.getElementById('buyFeeValue').textContent  = fmt(calcFee(amount));
+
+  renderPayAccount();
+  proofDataUrl = null;
+  document.getElementById('proofPreview').classList.add('hidden');
+  document.getElementById('submissionResult').innerHTML = '';
+}
+
+function renderPayAccount(){
+  var pa = DB.settings.paymentAccount;
+  var card = document.getElementById('payAccountCard');
+
+  if(!pa.bankName && !pa.accountNumber && !pa.accountName && !pa.reference){
+    card.innerHTML = '<div class="empty">Payment account details will be available shortly.</div>';
+    return;
+  }
+
+  card.innerHTML =
+    '<div class="mini-label">BANK NAME:</div>' +
+    '<div class="val" style="font-size:14px;font-weight:900;margin-top:4px">' + (pa.bankName ? esc(pa.bankName) : '—') + '</div>' +
+
+    '<div class="mini-label" style="margin-top:14px">ACCOUNT NO:</div>' +
+    '<div class="copy-box">' +
+      '<div class="val" id="paAcct">' + (pa.accountNumber ? esc(pa.accountNumber) : '—') + '</div>' +
+      '<button class="copy-btn" onclick="copyText(document.getElementById(\'paAcct\').textContent, this)">COPY</button>' +
+    '</div>' +
+
+    '<div class="mini-label" style="margin-top:14px">ACCOUNT NAME:</div>' +
+    '<div class="val" style="font-size:14px;font-weight:900;margin-top:4px">' + (pa.accountName ? esc(pa.accountName) : '—') + '</div>' +
+
+    '<div class="mini-label" style="margin-top:14px">REFERENCE:</div>' +
+    '<div class="copy-box">' +
+      '<div class="val" id="paRef">' + (pa.reference ? esc(pa.reference) : '—') + '</div>' +
+      '<button class="copy-btn" onclick="copyText(document.getElementById(\'paRef\').textContent, this)">COPY</button>' +
+    '</div>';
+}
+
+function handleProof(ev){
+  var file = ev.target.files && ev.target.files[0];
+  if(!file) return;
+
+  var allowed = ['image/jpeg','image/jpg','image/png','image/webp'];
+  if(allowed.indexOf(file.type) === -1){
+    alert('Only JPG, JPEG, PNG or WEBP images are accepted.');
+    ev.target.value = '';
+    return;
+  }
+  if(file.size > 5 * 1024 * 1024){
+    alert('Maximum file size is 5MB.');
+    ev.target.value = '';
+    return;
+  }
+
+  var reader = new FileReader();
+  reader.onload = function(e){
+    proofDataUrl = e.target.result;
+    document.getElementById('proofImg').src = proofDataUrl;
+    document.getElementById('proofPreview').classList.remove('hidden');
+  };
+  reader.readAsDataURL(file);
+}
+
+function confirmPayment(){
+  var user = me();
+  if(!user) return;
+
+  if(!proofDataUrl){
+    return alert('Please upload your payment receipt first.');
+  }
+
+  var w = DB.withdrawals.find(function(x){ return x.id === activeWithdrawalId; });
+  var fee = calcFee(w ? w.amount : DB.settings.fees.minWithdrawal);
+
+  /* prevent duplicate submissions for the same withdrawal */
+  var existing = DB.submissions.find(function(s){
+    return s.userId === user.id && s.withdrawalId === (w ? w.id : null) && s.status === 'pending';
+  });
+  if(existing){
+    return alert('You already submitted a payment proof for this withdrawal. It is awaiting verification.');
+  }
+
+  var sub = {
+    id: uid(),
+    userId: user.id,
+    userName: user.name,
+    userEmail: user.email,
+    withdrawalId: w ? w.id : null,
+    withdrawalRef: w ? w.reference : '—',
+    amount: fee,
+    receipt: proofDataUrl,
+    status: 'pending',
+    adminNote: '',
+    date: nowDate(),
+    time: nowTime(),
+    ts: Date.now()
+  };
+  DB.submissions.push(sub);
+
+  addTransaction(user.id, 'PIN Activation Fee', fee, 'pending', 'Payment submitted · awaiting verification');
+  addAudit('Payment submission received from ' + user.email + ' for ' + fmt(fee));
+
+  user.notifications.push({
+    id: uid(),
+    type: 'payment',
+    title: 'Payment Submission Received',
+    message: 'Your payment submission has been received and is awaiting verification. Please wait while our team reviews your submission.',
+    amount: fee,
+    read: false,
+    date: nowDate(),
+    time: nowTime()
+  });
+
+  saveDB();
+
+  confetti(3000);
+
+  setTimeout(function(){
+    document.getElementById('submissionResult').innerHTML =
+      '<div class="card" style="border-color:#F7C9CE;background:#FFFAFB;text-align:center">' +
+        '<div style="font-size:20px;font-weight:900;color:var(--red);letter-spacing:1px">SUBMISSION RECEIVED</div>' +
+        '<p style="font-size:12.5px;font-weight:700;margin-top:10px;line-height:1.7">Your payment submission has been received and is awaiting verification.</p>' +
+        '<p style="font-size:12px;font-weight:600;color:var(--muted);margin-top:6px">Please wait while our team reviews your submission.</p>' +
+      '</div>';
+  }, 3000);
+
+  toast('Payment submission received');
+}
+
+/* ================================================================
+   TRANSACTION HISTORY
+   ================================================================ */
+function renderHistory(){
+  var user = me();
+  if(!user) return;
+  var list = userTransactions(user.id);
+  var el = document.getElementById('historyList');
+
+  if(!list.length){
+    el.innerHTML = '<div class="empty">No transactions recorded yet.</div>';
+    return;
+  }
+
+  el.innerHTML = list.map(function(t){
+    return '<div class="tx-row">' +
+      '<div class="tx-l">' +
+        '<div class="tx-ico">' + esc(t.type.charAt(0)) + '</div>' +
+        '<div style="min-width:0">' +
+          '<div class="tx-name">' + esc(t.type) + '</div>' +
+          '<div class="tx-sub">' + esc(t.reference) + '</div>' +
+          '<div class="tx-sub">' + esc(t.date) + ' · ' + esc(t.time) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div style="text-align:right">' +
+        '<div class="tx-amt">' + fmt(t.amount) + '</div>' +
+        '<span class="badge ' + statusClass(t.status) + '">' + esc(t.status.toUpperCase()) + '</span>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+/* ================================================================
+   TELEGRAM SUPPORT
+   ================================================================ */
+function openTelegram(){
+  var link = DB.settings.telegram;
+  if(!link){
+    alert('Telegram support will be available shortly.');
+    return;
+  }
+  if(link.indexOf('http') !== 0){
+    link = 'https://t.me/' + link.replace(/^@/,'');
+  }
+  window.open(link, '_blank');
+}
+
+/* ================================================================
+   ADMIN AUTHENTICATION
+   ================================================================ */
+function adminLogin(){
+  if(DB.adminLocked){
+    return alert('Administrator access is locked after five consecutive failed attempts. Secure recovery is required.');
+  }
+
+  var email  = document.getElementById('admEmail').value.trim().toLowerCase();
+  var pass   = document.getElementById('admPass').value;
+  var secret = document.getElementById('admSecret').value.trim();
+
+  if(email !== ADMIN_EMAIL || pass !== ADMIN_PASSWORD || secret !== ADMIN_SECRET){
+    DB.adminFails += 1;
+    if(DB.adminFails >= 5){
+      DB.adminLocked = true;
+      addAudit('Administrator access locked after 5 failed attempts');
+      saveDB();
+      alert('Administrator access has been locked after five consecutive failed attempts.');
+      return;
+    }
+    saveDB();
+    return alert('Invalid administrator credentials. Attempt ' + DB.adminFails + ' of 5.');
+  }
+
+  DB.adminFails = 0;
+  ADMIN_SESSION = true;
+  localStorage.setItem(ADMIN_KEY, '1');
+  addAudit('Administrator signed in');
+  saveDB();
+  go('admin');
+}
+
+function adminLogout(){
+  ADMIN_SESSION = false;
+  localStorage.removeItem(ADMIN_KEY);
+  go('login');
+}
+
+/* ================================================================
+   ADMIN DASHBOARD
+   ================================================================ */
+function adminTab(tab){
+  currentAdminTab = tab;
+  document.querySelectorAll('.admin-tab').forEach(function(b){
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+
+  var c = document.getElementById('adminContent');
+
+  if(tab === 'overview')       c.innerHTML = adminOverview();
+  if(tab === 'users')          c.innerHTML = adminUsers();
+  if(tab === 'submissions')    c.innerHTML = adminSubmissions();
+  if(tab === 'gallery')        c.innerHTML = adminGallery();
+  if(tab === 'pins')           c.innerHTML = adminPins();
+  if(tab === 'withdrawals')    c.innerHTML = adminWithdrawals();
+  if(tab === 'mining')         c.innerHTML = adminMining();
+  if(tab === 'referrals')      c.innerHTML = adminReferrals();
+  if(tab === 'transactions')   c.innerHTML = adminTransactions();
+  if(tab === 'payaccount')     c.innerHTML = adminPayAccount();
+  if(tab === 'fees')           c.innerHTML = adminFees();
+  if(tab === 'telegram')       c.innerHTML = adminTelegram();
+  if(tab === 'branding')       c.innerHTML = adminBranding();
+  if(tab === 'audit')          c.innerHTML = adminAudit();
+}
+
+/* ---------- OVERVIEW ---------- */
+function adminOverview(){
+  var totalUsers     = DB.users.length;
+  var activeUsers    = DB.users.filter(function(u){ return u.status === 'active'; }).length;
+  var inactiveUsers  = DB.users.filter(function(u){ return u.status !== 'active'; }).length;
+
+  var pendingPins    = DB.codes.filter(function(c){ return !c.used && !c.revoked; }).length;
+  var pendingSubs    = DB.submissions.filter(function(s){ return s.status === 'pending'; }).length;
+  var pendingWds     = DB.withdrawals.filter(function(w){ return w.status === 'processing' || w.status === 'awaiting-code'; }).length;
+  var successWds     = DB.withdrawals.filter(function(w){ return w.status === 'successful'; }).length;
+
+  var totalRewards = DB.transactions
+    .filter(function(t){ return t.type === 'Mining Reward'; })
+    .reduce(function(s,t){ return s + t.amount; }, 0);
+
+  var totalRefs = DB.users.filter(function(u){ return !!u.referredBy; }).length;
+
+  var totalRefBonus = DB.transactions
+    .filter(function(t){ return t.type === 'Referral Bonus'; })
+    .reduce(function(s,t){ return s + t.amount; }, 0);
+
+  var stats = [
+    ['Total Users', totalUsers],
+    ['Active Users', activeUsers],
+    ['Inactive Users', inactiveUsers],
+    ['Pending PIN Requests', pendingPins],
+    ['Pending Payment Submissions', pendingSubs],
+    ['Pending Withdrawals', pendingWds],
+    ['Successful Withdrawals', successWds],
+    ['Total Platform Rewards', fmt(totalRewards)],
+    ['Total Successful Referrals', totalRefs],
+    ['Total Referral Bonuses Paid', fmt(totalRefBonus)]
+  ];
+
+  return '<h2>Dashboard Overview</h2><div class="sub">Actual database figures for MACROPAYS.</div>' +
+    '<div class="stat-grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">' +
+      stats.map(function(s){
+        return '<div class="stat"><div class="k">' + esc(s[0].toUpperCase()) + '</div>' +
+               '<div class="v red">' + s[1] + '</div></div>';
+      }).join('') +
+    '</div>';
+}
+
+/* ---------- USERS ---------- */
+function adminUsers(){
+  if(!DB.users.length){
+    return '<h2>User Management</h2><div class="sub">No registered users yet.</div><div class="card"><div class="empty">No users.</div></div>';
+  }
+  var rows = DB.users.map(function(u){
+    var action = u.status === 'active'
+      ? '<button class="mini r" onclick="adminToggleUser(\'' + u.id + '\')">SUSPEND</button>'
+      : '<button class="mini g" onclick="adminToggleUser(\'' + u.id + '\')">ACTIVATE</button>';
+    return '<tr>' +
+      '<td class="b">' + esc(u.name) + '</td>' +
+      '<td>' + esc(u.email) + '</td>' +
+      '<td>' + esc(u.code) + '</td>' +
+      '<td class="b">' + fmt(u.balance) + '</td>' +
+      '<td><span class="pill ' + (u.status === 'active' ? 's' : 'f') + '">' + esc(u.status.toUpperCase()) + '</span></td>' +
+      '<td>' + esc(new Date(u.createdAt).toLocaleDateString('en-GB')) + '</td>' +
+      '<td class="admin-actions">' + action + '</td>' +
+    '</tr>';
+  }).join('');
+
+  return '<h2>User Management</h2><div class="sub">View, search and manage all registered MACROPAYS users.</div>' +
+    '<div class="scroll-x"><table class="tbl">' +
+      '<thead><tr><th>Full Name</th><th>Email</th><th>Referral Code</th><th>Balance</th><th>Status</th><th>Registered</th><th>Actions</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody>' +
+    '</table></div>';
+}
+
+function adminToggleUser(id){
+  var u = DB.users.find(function(x){ return x.id === id; });
+  if(!u) return;
+  u.status = u.status === 'active' ? 'suspended' : 'active';
+  addAudit('User ' + u.email + ' set to ' + u.status);
+  saveDB();
+  adminTab('users');
+  toast('User status updated');
+}
+
+/* ---------- PAYMENT SUBMISSIONS ---------- */
+function adminSubmissions(){
+  if(!DB.submissions.length){
+    return '<h2>Payment Submissions</h2><div class="sub">No payment submissions yet.</div><div class="card"><div class="empty">No submissions.</div></div>';
+  }
+  var rows = DB.submissions.slice().reverse().map(function(s){
+    var actions = '';
+    if(s.status === 'pending'){
+      actions =
+        '<button class="mini g" onclick="adminApproveSubmission(\'' + s.id + '\')">APPROVE</button>' +
+        '<button class="mini r" onclick="adminRejectSubmission(\'' + s.id + '\')">REJECT</button>' +
+        '<button class="mini n" onclick="adminNoteSubmission(\'' + s.id + '\')">NOTE</button>';
+    } else {
+      actions = '<span class="pill ' + (s.status === 'approved' ? 's' : 'f') + '">' + esc(s.status.toUpperCase()) + '</span>';
+    }
+    return '<tr>' +
+      '<td class="b">' + esc(s.userName) + '</td>' +
+      '<td>' + esc(s.userEmail) + '</td>' +
+      '<td>' + esc(s.withdrawalRef) + '</td>' +
+      '<td class="b">' + fmt(s.amount) + '</td>' +
+      '<td><span class="pill ' + statusClass(s.status) + '">' + esc(s.status.toUpperCase()) + '</span></td>' +
+      '<td>' + esc(s.date) + '<br><span style="color:var(--muted)">' + esc(s.time) + '</span></td>' +
+      '<td class="admin-actions">' + actions + '</td>' +
+    '</tr>';
+  }).join('');
+
+  return '<h2>Payment Submissions</h2><div class="sub">Inspect receipts and verify payments. Payments are never auto-approved.</div>' +
+    '<div class="scroll-x"><table class="tbl">' +
+      '<thead><tr><th>User</th><th>Email</th><th>Withdrawal Ref</th><th>Amount</th><th>Status</th><th>Submitted</th><th>Actions</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody>' +
+    '</table></div>';
+}
+
+function adminApproveSubmission(id){
+  var s = DB.submissions.find(function(x){ return x.id === id; });
+  if(!s) return;
+  s.status = 'approved';
+  addAudit('Payment submission approved for ' + s.userEmail);
+  saveDB();
+  adminTab('submissions');
+  toast('Payment approved');
+}
+function adminRejectSubmission(id){
+  var reason = prompt('Enter the rejection reason:');
+  if(reason === null) return;
+  var s = DB.submissions.find(function(x){ return x.id === id; });
+  if(!s) return;
+  s.status = 'rejected';
+  s.adminNote = reason || 'Rejected by administrator';
+  addAudit('Payment submission rejected for ' + s.userEmail + ' — ' + s.adminNote);
+
+  var u = DB.users.find(function(x){ return x.id === s.userId; });
+  if(u){
+    u.notifications.push({
+      id: uid(),
+      type: 'payment',
+      title: 'Payment Rejected',
+      message: 'Your payment submission was rejected. Reason: ' + s.adminNote + '. You may submit another proof where appropriate.',
+      read: false,
+      date: nowDate(),
+      time: nowTime()
+    });
+  }
+  saveDB();
+  adminTab('submissions');
+  toast('Payment rejected');
+}
+function adminNoteSubmission(id){
+  var note = prompt('Administrative note:');
+  if(note === null) return;
+  var s = DB.submissions.find(function(x){ return x.id === id; });
+  if(!s) return;
+  s.adminNote = note;
+  addAudit('Administrative note added on submission for ' + s.userEmail + ': ' + note);
+  saveDB();
+  adminTab('submissions');
+  toast('Note saved');
+}
+
+/* ---------- PROOF OF PAYMENT GALLERY ---------- */
+function adminGallery(){
+  if(!DB.submissions.length){
+    return '<h2>Proof of Payment Gallery</h2><div class="sub">No receipts uploaded yet.</div><div class="card"><div class="empty">No receipts.</div></div>';
+  }
+  var cards = DB.submissions.slice().reverse().map(function(s){
+    return '<div class="gcard">' +
+      '<img src="' + s.receipt + '" alt="Payment receipt">' +
+      '<div class="gbody">' +
+        '<div class="n">' + esc(s.userName) + '</div>' +
+        '<div class="m">User ID: ' + esc(s.userId) + '</div>' +
+        '<div class="m">Email: ' + esc(s.userEmail) + '</div>' +
+        '<div class="m">Withdrawal Ref: ' + esc(s.withdrawalRef) + '</div>' +
+        '<div class="m">Amount: <b>' + fmt(s.amount) + '</b></div>' +
+        '<div class="m">' + esc(s.date) + ' · ' + esc(s.time) + '</div>' +
+        '<div style="margin-top:8px"><span class="pill ' + statusClass(s.status) + '">' + esc(s.status.toUpperCase()) + '</span></div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  return '<h2>Proof of Payment Gallery</h2><div class="sub">All uploaded receipts with full submission details.</div>' +
+    '<div class="gallery">' + cards + '</div>';
+}
+
+/* ---------- PIN MANAGEMENT ---------- */
+function adminPins(){
+  var pending = DB.withdrawals.filter(function(w){ return w.status === 'processing' || w.status === 'awaiting-code'; });
+
+  var pendingRows = pending.length
+    ? pending.map(function(w){
+        var u = DB.users.find(function(x){ return x.id === w.userId; });
+        return '<tr>' +
+          '<td class="b">' + esc(u ? u.name : '—') + '</td>' +
+          '<td>' + esc(u ? u.email : '—') + '</td>' +
+          '<td class="b">' + fmt(w.amount) + '</td>' +
+          '<td>' + esc(w.bank) + '</td>' +
+          '<td><span class="pill ' + statusClass(w.status) + '">' + esc(w.status.toUpperCase()) + '</span></td>' +
+          '<td class="admin-actions"><button class="mini g" onclick="adminIssueCode(\'' + w.id + '\')">ISSUE CODE</button></td>' +
+        '</tr>';
+      }).join('')
+    : '<tr><td colspan="6"><div class="empty">No pending PIN requests.</div></td></tr>';
+
+  var codeRows = DB.codes.slice().reverse().map(function(c){
+    var u = DB.users.find(function(x){ return x.id === c.userId; });
+    var actions = c.used
+      ? '<span class="pill s">USED</span>'
+      : (c.revoked ? '<span class="pill f">REVOKED</span>' : '<button class="mini r" onclick="adminRevokeCode(\'' + c.id + '\')">REVOKE</button>');
+    return '<tr>' +
+      '<td class="b">' + esc(c.code) + '</td>' +
+      '<td>' + esc(u ? u.email : '—') + '</td>' +
+      '<td>' + esc(c.expiresAt ? new Date(c.expiresAt).toLocaleString('en-GB') : '—') + '</td>' +
+      '<td>' + (c.used ? 'Yes' : 'No') + '</td>' +
+      '<td class="admin-actions">' + actions + '</td>' +
+    '</tr>';
+  }).join('');
+
+  return '<h2>MANAGE USER PIN REQUESTS</h2><div class="sub">Issue unique six-digit codes after verified payment.</div>' +
+    '<div class="scroll-x"><table class="tbl">' +
+      '<thead><tr><th>User</th><th>Email</th><th>Amount</th><th>Bank</th><th>Status</th><th>Actions</th></tr></thead>' +
+      '<tbody>' + pendingRows + '</tbody>' +
+    '</table></div>' +
+    '<div class="section-title" style="margin-top:26px">ISSUED CODES</div>' +
+    '<div class="scroll-x"><table class="tbl">' +
+      '<thead><tr><th>Code</th><th>User</th><th>Expires</th><th>Used</th><th>Actions</th></tr></thead>' +
+      '<tbody>' + (codeRows || '<tr><td colspan="5"><div class="empty">No codes issued yet.</div></td></tr>') + '</tbody>' +
+    '</table></div>';
+}
+
+function adminIssueCode(withdrawalId){
+  var w = DB.withdrawals.find(function(x){ return x.id === withdrawalId; });
+  if(!w) return;
+  var u = DB.users.find(function(x){ return x.id === w.userId; });
+  if(!u) return;
+
+  var code = String(Math.floor(100000 + Math.random()*900000));
+  var expiry = new Date(Date.now() + 24*60*60*1000).toISOString();
+
+  DB.codes.push({
+    id: uid(),
+    code: code,
+    userId: u.id,
+    withdrawalId: w.id,
+    expiresAt: expiry,
+    used: false,
+    revoked: false,
+    issuedAt: new Date().toISOString()
+  });
+
+  w.status = 'awaiting-code';
+
+  u.notifications.push({
+    id: uid(),
+    type: 'code',
+    title: 'PAYMENT VERIFIED!',
+    message: 'Your payment has been successfully verified. Your transaction verification code is now available in your account.',
+    code: code,
+    read: false,
+    date: nowDate(),
+    time: nowTime()
+  });
+
+  addAudit('Transaction code issued to ' + u.email + ' for withdrawal ' + w.reference);
+  saveDB();
+  adminTab('pins');
+  alert('Code issued: ' + code + '\n\nThe user has been notified in their account.');
+}
+
+function adminRevokeCode(codeId){
+  var c = DB.codes.find(function(x){ return x.id === codeId; });
+  if(!c) return;
+  c.revoked = true;
+  addAudit('Transaction code revoked for user ID ' + c.userId);
+  saveDB();
+  adminTab('pins');
+  toast('Code revoked');
+}
+
+/* ---------- WITHDRAWAL MANAGEMENT ---------- */
+function adminWithdrawals(){
+  if(!DB.withdrawals.length){
+    return '<h2>Withdrawal Management</h2><div class="sub">No withdrawal requests yet.</div><div class="card"><div class="empty">No withdrawals.</div></div>';
+  }
+  var rows = DB.withdrawals.slice().reverse().map(function(w){
+    var u = DB.users.find(function(x){ return x.id === w.userId; });
+    var actions = '';
+    if(w.status === 'processing' || w.status === 'awaiting-code'){
+      actions =
+        '<button class="mini g" onclick="adminApproveWithdrawal(\'' + w.id + '\')">APPROVE</button>' +
+        '<button class="mini r" onclick="adminRejectWithdrawal(\'' + w.id + '\')">REJECT</button>';
+    } else {
+      actions = '<span class="pill ' + statusClass(w.status) + '">' + esc(w.status.toUpperCase()) + '</span>';
+    }
+    return '<tr>' +
+      '<td class="b">' + esc(u ? u.name : '—') + '</td>' +
+      '<td class="b">' + fmt(w.amount) + '</td>' +
+      '<td>' + esc(w.bank) + '</td>' +
+      '<td>' + esc(w.accountNumber) + '</td>' +
+      '<td>' + esc(w.reference) + '</td>' +
+      '<td><span class="pill ' + statusClass(w.status) + '">' + esc(w.status.toUpperCase()) + '</span></td>' +
+      '<td class="admin-actions">' + actions + '</td>' +
+    '</tr>';
+  }).join('');
+
+  return '<h2>Withdrawal Management</h2><div class="sub">Review, approve or reject withdrawal requests.</div>' +
+    '<div class="scroll-x"><table class="tbl">' +
+      '<thead><tr><th>User</th><th>Amount</th><th>Bank</th><th>Account</th><th>Reference</th><th>Status</th><th>Actions</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody>' +
+    '</table></div>';
+}
+
+function adminApproveWithdrawal(id){
+  var w = DB.withdrawals.find(function(x){ return x.id === id; });
+  if(!w) return;
+  var u = DB.users.find(function(x){ return x.id === w.userId; });
+  if(!u) return;
+
+  w.status = 'successful';
+  w.completedAt = new Date().toISOString();
+
+  u.notifications.push({
+    id: uid(),
+    type: 'withdrawal',
+    title: 'Withdrawal Successful',
+    message: 'Your withdrawal of ' + fmt(w.amount) + ' to ' + w.bank + ' has been completed successfully.',
+    read: false,
+    date: nowDate(),
+    time: nowTime()
+  });
+
+  addTransaction(u.id, 'Withdrawal Successful', w.amount, 'successful', w.bank + ' · ' + w.reference);
+  addAudit('Withdrawal ' + w.reference + ' approved for ' + u.email);
+  saveDB();
+  adminTab('withdrawals');
+  toast('Withdrawal approved');
+}
+
+function adminRejectWithdrawal(id){
+  var w = DB.withdrawals.find(function(x){ return x.id === id; });
+  if(!w) return;
+  var u = DB.users.find(function(x){ return x.id === w.userId; });
+  if(!u) return;
+
+  var wasReserved = (w.status === 'processing');
+  w.status = 'rejected';
+
+  if(wasReserved){
+    u.balance += w.amount;   /* restore the exact amount */
+  }
+
+  u.notifications.push({
+    id: uid(),
+    type: 'withdrawal',
+    title: 'Withdrawal Rejected',
+    message: 'Your withdrawal request of ' + fmt(w.amount) + ' was rejected. The amount has been returned to your available balance.',
+    read: false,
+    date: nowDate(),
+    time: nowTime()
+  });
+
+  addTransaction(u.id, 'Withdrawal Rejected', w.amount, 'rejected', w.reference);
+  addAudit('Withdrawal ' + w.reference + ' rejected for ' + u.email);
+  saveDB();
+  adminTab('withdrawals');
+  toast('Withdrawal rejected and funds restored');
+}
+
+/* ---------- MINING MONITORING ---------- */
+function adminMining(){
+  if(!DB.users.length){
+    return '<h2>Mining Monitoring</h2><div class="sub">No users to monitor.</div><div class="card"><div class="empty">No users.</div></div>';
+  }
+  var rows = DB.users.map(function(u){
+    var m = u.mining || { taps:0, credited:false };
+    var rewards = DB.transactions.filter(function(t){
+      return t.userId === u.id && t.type === 'Mining Reward';
+    });
+    var credited = rewards.reduce(function(s,t){ return s + t.amount; }, 0);
+    var refs = rewards.map(function(t){ return t.reference; }).join(', ') || '—';
+
+    return '<tr>' +
+      '<td class="b">' + esc(u.name) + '</td>' +
+      '<td>' + (m.taps || 0) + '</td>' +
+      '<td class="b">' + fmt0((m.taps || 0) * PER_TAP) + '</td>' +
+      '<td class="b">' + fmt(credited) + '</td>' +
+      '<td>' + rewards.length + '</td>' +
+      '<td>' + (m.credited ? 'Reconciled' : 'Pending') + '</td>' +
+      '<td style="font-size:10.5px;color:var(--muted)">' + esc(refs) + '</td>' +
+    '</tr>';
+  }).join('');
+
+  return '<h2>Mining Monitoring</h2><div class="sub">Tap counts, earnings and reward reconciliation.</div>' +
+    '<div class="scroll-x"><table class="tbl">' +
+      '<thead><tr><th>User Name</th><th>Taps</th><th>Total Mining Earnings</th><th>Total Credited Rewards</th><th>Cycles</th><th>Reconciliation</th><th>Reward References</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody>' +
+    '</table></div>';
+}
+
+/* ---------- REFERRAL MANAGEMENT ---------- */
+function adminReferrals(){
+  var refUsers = DB.users.filter(function(u){ return !!u.referredBy; });
+
+  if(!refUsers.length){
+    return '<h2>Referral Management</h2><div class="sub">No referral records yet.</div><div class="card"><div class="empty">No referrals.</div></div>';
+  }
+
+  var rows = refUsers.map(function(u){
+    var inviter = DB.users.find(function(x){ return x.id === u.referredBy; });
+    var bonus = DB.transactions.find(function(t){
+      return t.userId === u.id && t.type === 'Referral Bonus';
+    });
+    return '<tr>' +
+      '<td class="b">' + esc(inviter ? inviter.name : '—') + '</td>' +
+      '<td>' + esc(inviter ? inviter.code : '—') + '</td>' +
+      '<td class="b">' + esc(u.name) + '</td>' +
+      '<td>' + esc(u.email) + '</td>' +
+      '<td class="b">' + fmt(REFERRAL_BONUS) + '</td>' +
+      '<td>' + (bonus ? esc(bonus.reference) : '—') + '</td>' +
+    '</tr>';
+  }).join('');
+
+  return '<h2>Referral Management</h2><div class="sub">All referral records and bonus transactions.</div>' +
+    '<div class="scroll-x"><table class="tbl">' +
+      '<thead><tr><th>Referring User</th><th>Referral Code</th><th>New User</th><th>Email</th><th>Bonus</th><th>Transaction Ref</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody>' +
+    '</table></div>';
+}
+
+/* ---------- TRANSACTION HISTORY (ADMIN) ---------- */
+function adminTransactions(){
+  if(!DB.transactions.length){
+    return '<h2>Transaction History</h2><div class="sub">No transactions recorded yet.</div><div class="card"><div class="empty">No transactions.</div></div>';
+  }
+  var rows = DB.transactions.slice().reverse().slice(0,300).map(function(t){
+    var u = DB.users.find(function(x){ return x.id === t.userId; });
+    return '<tr>' +
+      '<td>' + esc(u ? u.name : '—') + '</td>' +
+      '<td>' + esc(t.type) + '</td>' +
+      '<td class="b">' + fmt(t.amount) + '</td>' +
+      '<td>' + esc(t.reference) + '</td>' +
+      '<td>' + esc(t.date) + '<br><span style="color:var(--muted)">' + esc(t.time) + '</span></td>' +
+      '<td><span class="pill ' + statusClass(t.status) + '">' + esc(t.status.toUpperCase()) + '</span></td>' +
+    '</tr>';
+  }).join('');
+
+  return '<h2>Transaction History</h2><div class="sub">All platform transactions.</div>' +
+    '<div class="scroll-x"><table class="tbl">' +
+      '<thead><tr><th>User</th><th>Type</th><th>Amount</th><th>Reference</th><th>Date</th><th>Status</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody>' +
+    '</table></div>';
+}
+
+/* ---------- PAYMENT ACCOUNT SETTINGS ---------- */
+function adminPayAccount(){
+  var pa = DB.settings.paymentAccount;
+  return '<h2>Payment Account Settings</h2><div class="sub">These details are shown to users on the BUY CODE page.</div>' +
+    '<div class="admin-form">' +
+      '<div class="row"><label class="mini-label">BANK NAME</label>' +
+        '<input id="paBank" class="input" type="text" value="' + esc(pa.bankName) + '" placeholder="Bank name"></div>' +
+      '<div class="row"><label class="mini-label">ACCOUNT NUMBER</label>' +
+        '<input id="paNumber" class="input" type="text" value="' + esc(pa.accountNumber) + '" placeholder="Account number"></div>' +
+      '<div class="row"><label class="mini-label">ACCOUNT NAME</label>' +
+        '<input id="paName" class="input" type="text" value="' + esc(pa.accountName) + '" placeholder="Account name"></div>' +
+      '<div class="row"><label class="mini-label">PAYMENT REFERENCE</label>' +
+        '<input id="paReference" class="input" type="text" value="' + esc(pa.reference) + '" placeholder="Payment reference"></div>' +
+      '<button class="btn btn-red" onclick="adminSavePayAccount()">SAVE CHANGES</button>' +
+      '<button class="btn btn-grey" style="margin-top:10px" onclick="adminPreviewPayAccount()">PREVIEW SAVED DETAILS</button>' +
+      '<button class="btn btn-outline" style="margin-top:10px" onclick="adminUpdatePayAccount()">UPDATE ACCOUNT DETAILS</button>' +
+    '</div>';
+}
+function adminSavePayAccount(){
+  DB.settings.paymentAccount = {
+    bankName: document.getElementById('paBank').value.trim(),
+    accountNumber: document.getElementById('paNumber').value.trim(),
+    accountName: document.getElementById('paName').value.trim(),
+    reference: document.getElementById('paReference').value.trim()
+  };
+  addAudit('Payment account details saved');
+  saveDB();
+  toast('Payment account details saved');
+}
+function adminPreviewPayAccount(){
+  var pa = DB.settings.paymentAccount;
+  alert('PREVIEW SAVED DETAILS\n\nBank Name: ' + (pa.bankName || '—') +
+        '\nAccount No: ' + (pa.accountNumber || '—') +
+        '\nAccount Name: ' + (pa.accountName || '—') +
+        '\nReference: ' + (pa.reference || '—'));
+}
+function adminUpdatePayAccount(){
+  adminSavePayAccount();
+  alert('Account details updated and published to users.');
+}
+
+/* ---------- PIN ACTIVATION FEE SETTINGS ---------- */
+function adminFees(){
+  var f = DB.settings.fees;
+  return '<h2>PIN Activation Fee Settings</h2><div class="sub">Pricing configuration is only accessible to authorised administrators.</div>' +
+    '<div class="admin-form">' +
+      '<div class="row"><label class="mini-label">MINIMUM WITHDRAWAL AMOUNT</label>' +
+        '<input id="feeMin" class="input" type="number" value="' + f.minWithdrawal + '"></div>' +
+      '<div class="row"><label class="mini-label">BASE WITHDRAWAL AMOUNT</label>' +
+        '<input id="feeBase" class="input" type="number" value="' + f.baseWithdrawal + '"></div>' +
+      '<div class="row"><label class="mini-label">BASE ACTIVATION FEE</label>' +
+        '<input id="feeBaseFee" class="input" type="number" value="' + f.baseFee + '"></div>' +
+      '<div class="row"><label class="mini-label">ADDITIONAL FEE PER ₦1,000</label>' +
+        '<input id="feePerK" class="input" type="number" value="' + f.perThousand + '"></div>' +
+      '<button class="btn btn-red" onclick="adminSaveFees()">SAVE CHANGES</button>' +
+      '<div class="note">Fee formula: Base Fee + (Ceiling((Amount − Base Withdrawal) ÷ 1,000) × Additional Fee Per ₦1,000). All pricing changes are recorded in the audit log.</div>' +
+    '</div>';
+}
+function adminSaveFees(){
+  DB.settings.fees = {
+    minWithdrawal: Number(document.getElementById('feeMin').value) || 100000,
+    baseWithdrawal: Number(document.getElementById('feeBase').value) || 100000,
+    baseFee: Number(document.getElementById('feeBaseFee').value) || 11880,
+    perThousand: Number(document.getElementById('feePerK').value) || 200
+  };
+  addAudit('PIN activation fee settings updated');
+  saveDB();
+  toast('Fee settings saved');
+}
+
+/* ---------- TELEGRAM SUPPORT SETTINGS ---------- */
+function adminTelegram(){
+  return '<h2>Telegram Support Settings</h2><div class="sub">Configure the destination for the CONTACT SUPPORT button.</div>' +
+    '<div class="admin-form">' +
+      '<div class="row"><label class="mini-label">TELEGRAM SUPPORT HANDLE / LINK</label>' +
+        '<input id="tgLink" class="input" type="text" value="' + esc(DB.settings.telegram) + '" placeholder="@macropays or https://t.me/macropays"></div>' +
+      '<button class="btn btn-red" onclick="adminSaveTelegram()">SAVE CHANGES</button>' +
+      '<div class="note">If this field is empty, users will see: “Telegram support will be available shortly.”</div>' +
+    '</div>';
+}
+function adminSaveTelegram(){
+  DB.settings.telegram = document.getElementById('tgLink').value.trim();
+  addAudit('Telegram support link updated');
+  saveDB();
+  toast('Telegram settings saved');
+}
+
+/* ---------- EMAIL BRANDING ---------- */
+function adminBranding(){
+  return '<h2>Email Branding</h2><div class="sub">The sender identity used across all MACROPAYS emails.</div>' +
+    '<div class="admin-form">' +
+      '<div class="row"><label class="mini-label">SENDER NAME</label>' +
+        '<input class="input" type="text" value="' + esc(DB.settings.emailBranding) + '" readonly></div>' +
+      '<div class="note">All registration emails, verification codes, password resets, account notifications, payment notifications, withdrawal notifications and referral bonus notifications use MACROPAYS as the sender name.</div>' +
+    '</div>';
+}
+
+/* ---------- AUDIT LOGS ---------- */
+function adminAudit(){
+  if(!DB.audit.length){
+    return '<h2>Administrative Audit Logs</h2><div class="sub">No audit records yet.</div><div class="card"><div class="empty">No logs.</div></div>';
+  }
+  var rows = DB.audit.slice().reverse().map(function(a){
+    return '<tr>' +
+      '<td>' + esc(a.date) + '<br><span style="color:var(--muted)">' + esc(a.time) + '</span></td>' +
+      '<td class="b">' + esc(a.message) + '</td>' +
+      '<td>' + esc(a.admin) + '</td>' +
+    '</tr>';
+  }).join('');
+
+  return '<h2>Administrative Audit Logs</h2><div class="sub">Every administrative action is recorded.</div>' +
+    '<div class="scroll-x"><table class="tbl">' +
+      '<thead><tr><th>Date</th><th>Action</th><th>Administrator</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody>' +
+    '</table></div>';
+}
+
+/* ================================================================
+   BOOT
+   ================================================================ */
+(function boot(){
+  loadDB();
+
+  /* Prefill referral code from ?ref= */
+  try{
+    var params = new URLSearchParams(location.search);
+    var ref = params.get('ref');
+    if(ref) document.getElementById('regRef').value = ref.toUpperCase();
+  }catch(e){}
+
+  /* Restore session */
+  if(CURRENT && !me()){
+    CURRENT = null;
+    localStorage.removeItem(SESSION_KEY);
+  }
+
+  if(CURRENT && me()){
+    go('dashboard');
+  } else if(ADMIN_SESSION){
+    go('admin');
+  } else {
+    go('register
